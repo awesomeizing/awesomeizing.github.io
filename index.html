@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en" data-theme="washi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sukesh — Six Views</title>
+  <meta name="description" content="Interactive woodblock hub for Sukesh — software, AI/ML, IoT, and data-backed marketing. Tap anywhere on the theme button to recolor the entire page." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efe3c8'/%3E%3Ccircle cx='19' cy='11' r='5' fill='%23bf3b26'/%3E%3Cpath d='M2 23c5-7 9-9 13-5 3 3 2 7-2 7h17v7H2Z' fill='%231b3d63'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #efe3c8;
+      --surface: #f6ecd4;
+      --ink: #1c2230;
+      --accent: #1b3d63;
+      --accent2: #bf3b26;
+      --muted: rgba(28, 34, 48, 0.72);
+      --border: #1c2230;
+      --chip-bg: #1c2230;
+      --chip-ink: #f6ecd4;
+      --wave-a: #1b3d63;
+      --wave-b: #2e5f87;
+      --wave-c: #efe3c8;
+      --sun: #bf3b26;
+      --sky-top: #c3d4d6;
+      --sky-bot: #efe3c8;
+      --shadow: rgba(28, 34, 48, 0.14);
+    }
+
+    html[data-theme="indigo"] {
+      --bg: #0f2238;
+      --surface: #17304d;
+      --ink: #f6ecd4;
+      --accent: #7ea8ce;
+      --accent2: #e05a42;
+      --muted: rgba(246, 236, 212, 0.76);
+      --border: #7ea8ce;
+      --chip-bg: #e05a42;
+      --chip-ink: #f6ecd4;
+      --wave-a: #224d7a;
+      --wave-b: #3a73a8;
+      --wave-c: #0f2238;
+      --sun: #e05a42;
+      --sky-top: #091523;
+      --sky-bot: #17304d;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="beni"] {
+      --bg: #bf3b26;
+      --surface: #f6ecd4;
+      --ink: #1c2230;
+      --accent: #8f2314;
+      --accent2: #1b3d63;
+      --muted: rgba(28, 34, 48, 0.74);
+      --border: #1c2230;
+      --chip-bg: #1b3d63;
+      --chip-ink: #f6ecd4;
+      --wave-a: #1c2230;
+      --wave-b: #1b3d63;
+      --wave-c: #f6ecd4;
+      --sun: #f6ecd4;
+      --sky-top: #8f2314;
+      --sky-bot: #bf3b26;
+      --shadow: rgba(28, 34, 48, 0.25);
+    }
+
+    html[data-theme="sumi"] {
+      --bg: #141720;
+      --surface: #1e2330;
+      --ink: #efe3c8;
+      --accent: #d8a85c;
+      --accent2: #bf3b26;
+      --muted: rgba(239, 227, 200, 0.72);
+      --border: #3a4256;
+      --chip-bg: #d8a85c;
+      --chip-ink: #141720;
+      --wave-a: #2b3245;
+      --wave-b: #3e4861;
+      --wave-c: #141720;
+      --sun: #bf3b26;
+      --sky-top: #0e1017;
+      --sky-bot: #1e2330;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      min-height: 100svh;
+      transition: background 0.45s ease, color 0.45s ease;
+      padding: 20px clamp(14px, 3vw, 40px) 60px;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .hanko {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: var(--accent2);
+      color: #f6ecd4;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      border: 2px solid var(--border);
+      transition: transform 0.2s ease, background 0.4s ease;
+    }
+    .brand:hover .hanko { transform: rotate(-6deg) scale(1.06); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-btn {
+      font: 700 13px/1 system-ui, -apple-system, sans-serif;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.15s ease, background 0.3s ease, color 0.3s ease;
+    }
+    .theme-btn:hover { transform: translateY(-2px); }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent2);
+      border: 1.5px solid var(--ink);
+    }
+
+    /* Hero card */
+    .hero {
+      position: relative;
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--sky-top), var(--sky-bot));
+      box-shadow: 0 12px 30px var(--shadow);
+      cursor: pointer;
+      margin-bottom: 22px;
+      transition: transform 0.2s ease, border-color 0.4s ease;
+    }
+    .hero:active { transform: scale(0.995); }
+    .hero svg { display: block; width: 100%; height: auto; }
+
+    .hero-hint {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      font: 700 11.5px/1 system-ui, sans-serif;
+      letter-spacing: 0.08em;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      opacity: 0.94;
+      pointer-events: none;
+    }
+
+    @keyframes swell { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes halo { 0%,100% { transform: scale(1); opacity: 0.16; } 50% { transform: scale(1.22); opacity: 0.3; } }
+    @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+    @keyframes ripple { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -48; } }
+    .wave-anim { animation: swell 4.5s ease-in-out infinite; }
+    .sun-halo { animation: halo 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .boat-bob { animation: bob 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .sea-flow { animation: ripple 5s linear infinite; }
+
+    /* Action pills */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      text-decoration: none;
+      font: 700 13px/1 system-ui, sans-serif;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      transition: transform 0.15s ease, background 0.25s ease, color 0.25s ease;
+    }
+    .btn.primary {
+      background: var(--accent2);
+      color: #f6ecd4;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font: 700 12.5px/1 system-ui, sans-serif;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .pill.active, .pill:hover {
+      background: var(--accent);
+      color: #f6ecd4;
+      transform: translateY(-1px);
+    }
+    html[data-theme="indigo"] .pill.active,
+    html[data-theme="indigo"] .pill:hover { color: #0f2238; }
+
+    .count {
+      font: 700 12.5px/1 system-ui, sans-serif;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Project Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--ink);
+      border: 2.2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 18px var(--shadow);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background 0.4s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 26px var(--shadow);
+    }
+    .card.hidden { display: none; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font: 800 11px/1 system-ui, sans-serif;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent2);
+    }
+    .card h2 {
+      font-size: 24px;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+    .card p {
+      font: 500 14px/1.5 system-ui, -apple-system, sans-serif;
+      color: var(--muted);
+      flex: 1;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .tag {
+      font: 700 11px/1 system-ui, sans-serif;
+      padding: 5px 8px;
+      border-radius: 5px;
+      background: var(--chip-bg);
+      color: var(--chip-ink);
+    }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1.5px solid rgba(128, 128, 128, 0.25);
+      font: 700 12.5px/1 system-ui, sans-serif;
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font: 600 13px/1.4 system-ui, sans-serif;
+      color: var(--muted);
+    }
+    footer a { color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--accent2); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://awesomeizing.github.io/sukesh-portfolio/">
+        <span class="hanko">S</span>
+        <span>Sukesh · Six Views</span>
+      </a>
+      <div class="controls">
+        <button class="theme-btn" id="themeToggle" type="button" title="Cycle woodblock palette (or press T)">
+          <span class="dot"></span>
+          <span id="themeLabel">Theme: Washi</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero" id="heroTap" title="Tap to recolor the entire page">
+      <svg viewBox="0 0 1200 320" role="img" aria-label="Animated woodblock Great Wave banner">
+        <circle class="sun-halo" cx="545" cy="196" r="56" fill="var(--sun)" opacity="0.2"/>
+        <circle cx="545" cy="196" r="44" fill="var(--sun)"/>
+
+        <path d="M585 250 Q645 214 668 192 L696 192 Q719 214 779 250 Z" fill="var(--wave-a)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M668 192 L696 192 Q705 202 715 211 L702 206 L693 214 L684 204 L675 214 L667 205 L657 211 Z" fill="#f6ecd4" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+
+        <rect x="0" y="246" width="1200" height="74" fill="var(--wave-b)" opacity="0.55"/>
+        <path class="sea-flow" d="M420 272 Q465 264 510 272 T600 272 T690 272 T780 272 T870 272 T960 272 T1050 272" fill="none" stroke="#f6ecd4" stroke-width="2" opacity="0.5" stroke-dasharray="22 14"/>
+
+        <g transform="translate(835, 250)">
+          <g class="boat-bob">
+            <path d="M0 0 Q40 16 102 0 Q90 13 50 15 Q14 15 0 0 Z" fill="#d8a85c" stroke="var(--ink)" stroke-width="1.5"/>
+          </g>
+        </g>
+
+        <g class="wave-anim" stroke="var(--ink)" stroke-linejoin="round">
+          <path d="M-20 330 L-20 112 Q85 -8 264 16 Q400 20 468 100 Q432 76 386 92 Q358 58 314 64 Q268 70 248 108 Q232 156 264 198 Q314 244 432 256 L432 330 Z" fill="var(--wave-a)" stroke-width="2.4"/>
+          <path d="M-20 232 Q88 80 262 74 Q350 72 410 124 Q352 106 286 122 Q226 140 212 202 Q200 256 284 300 L284 330 L-20 330 Z" fill="var(--wave-b)" stroke-width="1.8"/>
+          <path d="M-20 272 Q72 140 220 124 Q294 116 342 148 Q278 140 226 164 Q176 190 176 256 Q178 296 228 330 L-20 330 Z" fill="var(--wave-c)" stroke-width="1.6"/>
+          <path d="M24 80 Q68 24 150 12 Q238 -2 320 20 Q402 42 456 88 L472 106 L448 98 L454 118 L432 100 L426 122 L412 100 L398 116 L386 92 Q352 72 308 68 Q248 62 200 84 Q136 56 78 82 Q44 90 24 80 Z" fill="#f6ecd4" stroke-width="2"/>
+        </g>
+
+        <g text-anchor="end">
+          <text x="1148" y="106" fill="var(--ink)" font-family="Georgia, serif" font-size="68" font-weight="800" letter-spacing="-1.5">Sukesh</text>
+          <text x="1148" y="144" fill="var(--ink)" font-family="Georgia, serif" font-size="22" font-weight="600">Software, and the plan for how it reaches people.</text>
+          <text x="1148" y="176" fill="var(--accent)" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" letter-spacing="1.2">BENGALURU · B.E. CSE (VTU '27)</text>
+        </g>
+      </svg>
+      <div class="hero-hint">TAP BANNER TO SWITCH COLORS</div>
+    </section>
+
+    <nav class="actions" aria-label="Primary links">
+      <a class="btn primary" href="https://awesomeizing.github.io/sukesh-portfolio/">Full Portfolio Scroll ↗</a>
+      <a class="btn" href="https://klay-beta.pages.dev">KLAY Live Beta ↗</a>
+      <a class="btn" href="https://github.com/awesomeizing">GitHub Profile ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/sukesh-%C3%B8-919b52320/">LinkedIn ↗</a>
+      <a class="btn" href="mailto:awesomeizing@gmail.com">Email ↗</a>
+    </nav>
+
+    <div class="filters">
+      <div class="filter-row" role="tablist" aria-label="Filter projects">
+        <button class="pill active" data-filter="all" type="button">All</button>
+        <button class="pill" data-filter="software" type="button">Software</button>
+        <button class="pill" data-filter="ai" type="button">AI &amp; IoT</button>
+        <button class="pill" data-filter="marketing" type="button">Marketing &amp; SEO</button>
+      </div>
+      <div class="count" id="countLabel">9 projects</div>
+    </div>
+
+    <main class="grid" id="grid">
+      <a class="card" data-cat="software ai" href="https://klay-beta.pages.dev">
+        <div class="card-top"><span>01 · Flagship</span><span>Live Beta ↗</span></div>
+        <h2>KLAY</h2>
+        <p>Local-first Electron/React AI desktop video editor with hardware-aware FFmpeg planning, Faster-Whisper workers, Puppeteer caption export, and OAuth 2.0 publishing.</p>
+        <div class="tags"><span class="tag">Electron</span><span class="tag">React</span><span class="tag">FFmpeg</span><span class="tag">Whisper</span></div>
+        <div class="card-foot"><span>klay-beta.pages.dev</span><span>Open →</span></div>
+      </a>
+
+      <a class="card" data-cat="software ai" href="https://github.com/awesomeizing/SmartBin">
+        <div class="card-top"><span>02 · Team Lead (4)</span><span>Live + Repo ↗</span></div>
+        <h2>SmartBin+</h2>
+        <p>ESP32 ultrasonic waste monitoring with telemetry APIs, device auth, Firebase alerts, React dashboard, greedy route optimizer, and an IEEE-format paper.</p>
+        <div class="tags"><span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">React</span><span class="tag">Firebase</span></div>
+        <div class="card-foot"><span>smart-bins-alpha.vercel.app</span><span>Inspect →</span></div>
+      </a>
+
+      <a class="card" data-cat="software" href="https://github.com/awesomeizing/Hackathon">
+        <div class="card-top"><span>03 · Hackathon</span><span>Repo ↗</span></div>
+        <h2>VeilOps</h2>
+        <p>Zero-trust two-tier observability pipeline that redacts secrets locally and syncs SHA-256-sealed metadata via a SQLite WAL outbox with outage-recovery tests.</p>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">SQLite</span><span class="tag">PostgreSQL</span><span class="tag">Supabase</span></div>
+        <div class="card-foot"><span>CICADA 2026</span><span>Inspect →</span></div>
+      </a>
+
+      <a class="card" data-cat="ai" href="https://github.com/awesomeizing/Apparel-Classification">
+        <div class="card-top"><span>04 · Deep Learning</span><span>Repo ↗</span></div>
+        <h2>Apparel Benchmark</h2>
+        <p>Benchmarked ResNet-50, ViT-B/16, and MobileNetV3 on 2,998 garment images — raised ViT-B/16 held-out accuracy from 83.6% to 86.5% with Grad-CAM &amp; 18 unit tests.</p>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">ViT-B/16</span><span class="tag">Grad-CAM</span></div>
+        <div class="card-foot"><span>86.5% held-out</span><span>Inspect →</span></div>
+      </a>
+
+      <a class="card" data-cat="marketing" href="https://github.com/awesomeizing/AeroRun">
+        <div class="card-top"><span>05 · Marketing</span><span>Simulated ↗</span></div>
+        <h2>AeroRun</h2>
+        <p>Concept ₹1,00,000 sneaker launch: 32-page strategy, 30-day social calendar, 50 designed creatives, and 3 Meta Ads CPA scenarios (₹1,695 vs ₹1,738 break-even).</p>
+        <div class="tags"><span class="tag">Strategy</span><span class="tag">Meta Ads</span><span class="tag">Excel</span></div>
+        <div class="card-foot"><span>3 repos</span><span>Inspect →</span></div>
+      </a>
+
+      <a class="card" data-cat="marketing software" href="https://github.com/awesomeizing/Comet-SEO-Audit">
+        <div class="card-top"><span>06 · Technical SEO</span><span>Independent ↗</span></div>
+        <h2>Comet SEO Audit</h2>
+        <p>Crawled 28 pages of wearcomet.com with Python &amp; Lighthouse, found 58% missing alt text, and delivered a 90-day roadmap, 8-tab workbook, and 3 SEO articles.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Lighthouse</span><span class="tag">SEO</span></div>
+        <div class="card-foot"><span>28 pages crawled</span><span>Inspect →</span></div>
+      </a>
+
+      <a class="card" data-cat="ai software" href="https://github.com/awesomeizing/EmoCraft">
+        <div class="card-top"><span>07 · Vision AI</span><span>Repo ↗</span></div>
+        <h2>EmoCraft</h2>
+        <p>Local facial-expression recognition for photos and video powered by Python, ONNX runtime, and a Streamlit interface.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">ONNX</span><span class="tag">Streamlit</span></div>
+        <div class="card-foot"><span>Local inference</span><span>Inspect →</span></div>
+      </a>
+
+      <a class="card" data-cat="software" href="https://detect-human-vs-machine.vercel.app">
+        <div class="card-top"><span>08 · Web Tool</span><span>Live ↗</span></div>
+        <h2>TextScan</h2>
+        <p>Browser-only heuristic detector comparing human vs AI writing patterns using transparent word-list analysis.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Vercel</span></div>
+        <div class="card-foot"><span>detect-human-vs-machine</span><span>Open →</span></div>
+      </a>
+
+      <a class="card" data-cat="software marketing" href="https://github.com/awesomeizing/Youtube-Shorts">
+        <div class="card-top"><span>09 · Automation</span><span>Repo ↗</span></div>
+        <h2>YouTube Shorts</h2>
+        <p>Python scheduling utility for automated short-form video publishing workflows.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Automation</span></div>
+        <div class="card-foot"><span>Scheduled uploads</span><span>Inspect →</span></div>
+      </a>
+    </main>
+
+    <footer>
+      <span>Every claim links to its evidence · Press <strong>T</strong> or tap the banner to switch themes.</span>
+      <a href="https://awesomeizing.github.io/sukesh-portfolio/">Open Six Views Portfolio →</a>
+    </footer>
+  </div>
+
+  <script>
+    const themes = [
+      { id: 'washi', label: 'Washi' },
+      { id: 'indigo', label: 'Prussian Night' },
+      { id: 'beni', label: 'Beni Crimson' },
+      { id: 'sumi', label: 'Sumi Ink' },
+    ];
+    let idx = Math.max(0, themes.findIndex(t => t.id === localStorage.getItem('sukesh-theme')));
+    const html = document.documentElement;
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(i) {
+      idx = (i + themes.length) % themes.length;
+      const t = themes[idx];
+      html.dataset.theme = t.id;
+      themeLabel.textContent = 'Theme: ' + t.label;
+      localStorage.setItem('sukesh-theme', t.id);
+    }
+    applyTheme(idx);
+
+    document.getElementById('themeToggle').addEventListener('click', () => applyTheme(idx + 1));
+    document.getElementById('heroTap').addEventListener('click', () => applyTheme(idx + 1));
+    document.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 't' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        applyTheme(idx + 1);
+      }
+    });
+
+    const pills = [...document.querySelectorAll('.pill')];
+    const cards = [...document.querySelectorAll('.card')];
+    const countLabel = document.getElementById('countLabel');
+
+    pills.forEach(p => {
+      p.addEventListener('click', () => {
+        pills.forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        const f = p.dataset.filter;
+        let shown = 0;
+        cards.forEach(c => {
+          const match = f === 'all' || c.dataset.cat.split(' ').includes(f);
+          c.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        countLabel.textContent = shown + (shown === 1 ? ' project' : ' projects');
+      });
+    });
+  </script>
+</body>
+</html>
