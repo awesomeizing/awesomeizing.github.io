@@ -3,52 +3,54 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sukesh — Six Views, Interactive Demos &amp; 7 Worlds</title>
+  <title>Sukesh — Teyvat Hub, Six Views &amp; 7 Playable Worlds</title>
   <meta name="description" content="Sukesh — software engineer and growth strategist in Bengaluru. Main portfolio: Six Views, plus interactive demos of KLAY, SmartBin+, VeilOps, Apparel ML, AeroRun, Comet SEO, and 7 playable portfolio worlds." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Sukesh — Six Views, Interactive Demos &amp; 7 Worlds" />
-  <meta property="og:description" content="Playable interactive demos for all six flagship builds, plus direct entry to Six Views (main portfolio) and six more portfolio worlds." />
+  <meta property="og:title" content="Sukesh — Teyvat Hub, Six Views &amp; 7 Playable Worlds" />
+  <meta property="og:description" content="Playable interactive demos for six builds, live Wish summons, and direct entry to Six Views (main portfolio) plus six other portfolio worlds." />
   <meta property="og:url" content="https://awesomeizing.github.io/" />
-  <meta name="theme-color" content="#090d1f" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efe3c8'/%3E%3Ccircle cx='19' cy='11' r='5' fill='%23bf3b26'/%3E%3Cpath d='M2 23c5-7 9-9 13-5 3 3 2 7-2 7h17v7H2Z' fill='%231b3d63'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#070d1f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070d1f'/%3E%3Cpolygon points='16,3 24,16 16,29 8,16' fill='%23ffe59e'/%3E%3Cpolygon points='16,8 20,16 16,24 12,16' fill='%237fe3ff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Shippori+Mincho+B1:wght@500;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" />
   <style>
     :root {
-      --bg: #080c1d;
-      --bg-2: #0f1632;
-      --card: rgba(15, 22, 49, 0.88);
-      --paper: #f6ecd4;
-      --ink: #f6ecd4;
-      --ink-dark: #161926;
+      --sky-top: #060b1c;
+      --sky-mid: #102042;
+      --panel: rgba(11, 18, 40, 0.86);
+      --panel-solid: #0b1228;
+      --parchment: #f6ecd4;
       --muted: rgba(246, 236, 212, 0.78);
-      --gold: #ffc65c;
-      --cyan: #5ce1ff;
-      --red: #ff5e78;
-      --green: #4ce0a0;
-      --border: rgba(92, 225, 255, 0.25);
-      --border-gold: rgba(255, 198, 92, 0.42);
+      --gold: #d8b467;
+      --gold-bright: #ffe59e;
+      --hydro: #7fe3ff;
+      --anemo: #6ee7d8;
+      --pyro: #ff7364;
+      --electro: #c699ff;
+      --ink-dark: #091024;
+      --line: rgba(216, 180, 103, 0.34);
+      --line-soft: rgba(127, 227, 255, 0.22);
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * { box-sizing: border-box; margin: 0; }
     html { scroll-behavior: smooth; overflow-x: clip; }
     body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
-      font-size: 16.5px;
-      line-height: 1.5;
+      background: var(--sky-top);
+      color: var(--parchment);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
     button { font: inherit; color: inherit; cursor: pointer; }
-    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
 
-    /* Animated Woodblock Night Harbor Canvas */
-    #harbor {
+    /* Animated Celestia / Teyvat Sky Canvas */
+    #teyvat {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -60,14 +62,14 @@
     .shell {
       position: relative;
       z-index: 2;
-      width: min(1260px, 92vw);
+      width: min(1240px, 92vw);
       margin: 0 auto;
-      padding: 18px 0 96px;
+      padding: 18px 0 92px;
       pointer-events: none;
     }
     .shell a, .shell button, .shell input, .interactive-zone { pointer-events: auto; }
 
-    /* Sticky Nav */
+    /* Top Bar */
     .topbar {
       position: sticky;
       top: 12px;
@@ -77,64 +79,76 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      padding: 10px 16px;
-      margin-bottom: 28px;
+      padding: 10px 18px;
+      margin-bottom: 26px;
       border-radius: 14px;
-      background: rgba(10, 14, 34, 0.86);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid var(--border);
+      background: rgba(8, 13, 31, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 30px rgba(3, 6, 18, 0.55);
     }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
+      font-family: "Cinzel", Georgia, serif;
       font-weight: 800;
-      font-size: 19px;
-      letter-spacing: -0.02em;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
     }
-    .seal {
-      width: 32px;
-      height: 32px;
+    .primo-mark {
+      width: 28px;
+      height: 28px;
       display: grid;
       place-items: center;
-      border-radius: 6px;
-      background: #bf3b26;
-      color: #f6ecd4;
-      font-family: "Shippori Mincho B1", serif;
-      font-weight: 800;
     }
-    .nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14.5px; font-weight: 700; }
-    .nav a { text-decoration: none; color: var(--muted); transition: color 0.2s; }
-    .nav a:hover { color: var(--gold); }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav a:hover { color: var(--gold-bright); }
+    .controls { display: flex; align-items: center; gap: 8px; }
     .ctrl {
-      min-height: 36px;
-      padding: 0 12px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--line);
       background: rgba(255, 255, 255, 0.04);
+      padding: 7px 12px;
+      border-radius: 999px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
+      transition: border-color 0.2s, background-color 0.2s;
     }
-    .ctrl:hover { border-color: var(--gold); color: var(--gold); }
+    .ctrl:hover { border-color: var(--gold-bright); background: rgba(216, 180, 103, 0.12); }
 
-    /* Hero: Visible context + Interactive 7-World Preview Stage */
+    /* Genshin Panel */
+    .panel {
+      position: relative;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(22px, 3vw, 32px);
+      box-shadow: inset 0 0 0 1px rgba(255, 229, 158, 0.06), 0 18px 40px rgba(4, 7, 20, 0.45);
+    }
+
+    /* Hero + Wish / Worlds Split */
     .hero {
       display: grid;
-      grid-template-columns: 1fr 1.12fr;
-      gap: 24px;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 22px;
       align-items: stretch;
-      margin-bottom: 56px;
-    }
-    .panel {
-      background: var(--card);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: clamp(22px, 3vw, 34px);
     }
     .hero-copy {
       display: flex;
@@ -142,63 +156,95 @@
       justify-content: space-between;
       gap: 20px;
     }
-    .kicker {
-      display: inline-block;
-      align-self: flex-start;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 94, 120, 0.14);
-      border: 1px solid rgba(255, 94, 120, 0.45);
-      color: #ff99aa;
-      font-size: 12px;
-      font-weight: 800;
+    .rank-line {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
       letter-spacing: 0.04em;
     }
-    h1 {
+    .hero-copy h1 {
+      font-family: "Cinzel", Georgia, serif;
       font-weight: 800;
-      font-size: clamp(38px, 4.5vw, 62px);
-      line-height: 0.95;
-      letter-spacing: -0.04em;
-      margin-top: 10px;
+      font-size: clamp(34px, 4.3vw, 54px);
+      line-height: 1.04;
+      color: var(--parchment);
+      margin-top: 8px;
     }
     .intro {
       margin-top: 14px;
-      font-family: "Shippori Mincho B1", serif;
-      font-size: 17.5px;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 18px;
       line-height: 1.55;
       color: var(--muted);
+      max-width: 50ch;
     }
-    .intro strong { color: var(--gold); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .intro strong { color: var(--gold-bright); font-weight: 600; }
+
+    /* Interactive 5-Star Wish Box */
+    .wish-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: linear-gradient(120deg, rgba(216, 180, 103, 0.14), rgba(127, 227, 255, 0.08));
+      border: 1px solid var(--line);
+    }
+    .wish-result {
+      font-size: 13.5px;
+      color: var(--parchment);
+    }
+    .wish-result b { color: var(--gold-bright); }
+    .wish-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-bright);
+      background: linear-gradient(135deg, #ffe7a3, #c99a45);
+      color: var(--ink-dark);
+      font-weight: 800;
+      font-size: 13.5px;
+      transition: transform 0.16s var(--ease), box-shadow 0.2s;
+    }
+    .wish-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(255, 229, 158, 0.45);
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .btn {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
       padding: 0 18px;
-      border-radius: 10px;
+      border-radius: 999px;
       text-decoration: none;
-      font-weight: 800;
-      font-size: 14.5px;
-      background: var(--gold);
+      font-weight: 700;
+      font-size: 14px;
+      background: linear-gradient(135deg, #ffe7a3, #cfa24f);
       color: var(--ink-dark);
-      border: 1.5px solid var(--gold);
-      transition: transform 0.16s var(--ease), background-color 0.2s, color 0.2s;
+      border: 1px solid var(--gold-bright);
+      transition: transform 0.16s var(--ease), filter 0.2s;
     }
-    .btn:hover { transform: translateY(-2px); background: #fff; border-color: #fff; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
     .btn.alt {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--ink);
-      border-color: var(--border);
+      background: rgba(11, 18, 40, 0.72);
+      color: var(--parchment);
+      border-color: var(--line);
     }
-    .btn.alt:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn.alt:hover { border-color: var(--hydro); color: var(--hydro); }
 
-    /* Interactive 7 Worlds Stage */
+    /* 7 Elemental Domains (Worlds Stage) */
     .worlds-box {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      border-color: var(--border-gold);
     }
     .stage-head {
       display: flex;
@@ -207,14 +253,19 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .stage-head span { font-size: 12.5px; font-weight: 800; color: var(--cyan); }
+    .stage-head span {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
     .stage-frame {
       position: relative;
       border-radius: 12px;
       overflow: hidden;
       aspect-ratio: 16 / 9.2;
-      border: 1.5px solid var(--border);
-      background: #070a15;
+      border: 1px solid var(--line);
+      background: #070d1f;
     }
     .stage-frame img {
       width: 100%;
@@ -227,15 +278,20 @@
     .stage-overlay {
       position: absolute;
       inset: auto 0 0;
-      padding: 18px 16px 14px;
-      background: linear-gradient(transparent, rgba(7, 10, 21, 0.92) 45%);
+      padding: 20px 16px 14px;
+      background: linear-gradient(transparent, rgba(6, 11, 28, 0.94) 46%);
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .stage-overlay h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .stage-overlay h2 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
     .stage-overlay p { font-size: 13.5px; color: var(--muted); max-width: 40ch; margin-top: 2px; }
 
     .world-tabs {
@@ -244,17 +300,17 @@
       gap: 6px;
     }
     .w-tab {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line-soft);
       border-radius: 8px;
       padding: 5px;
       text-align: left;
       transition: border-color 0.2s, transform 0.16s var(--ease), background-color 0.2s;
     }
-    .w-tab:hover { transform: translateY(-2px); border-color: #fff; }
+    .w-tab:hover { transform: translateY(-2px); border-color: var(--gold-bright); }
     .w-tab.active {
-      border-color: var(--gold);
-      background: rgba(255, 198, 92, 0.16);
+      border-color: var(--gold-bright);
+      background: rgba(216, 180, 103, 0.16);
     }
     .w-tab img {
       width: 100%;
@@ -267,58 +323,56 @@
     .w-tab span {
       display: block;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Section Title */
+    /* Section Headings */
     .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 12px;
-      margin: 48px 0 22px;
+      margin: 52px 0 22px;
       padding-bottom: 14px;
-      border-bottom: 1.5px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
     .sec-head h2 {
+      font-family: "Cinzel", Georgia, serif;
       font-weight: 800;
-      font-size: clamp(28px, 3.4vw, 44px);
-      letter-spacing: -0.03em;
-      line-height: 1;
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height: 1.05;
+      color: var(--gold-bright);
     }
-    .sec-head p { color: var(--muted); max-width: 46ch; font-size: 15px; }
+    .sec-head p { color: var(--muted); max-width: 48ch; font-size: 15px; }
 
-    /* Interactive Flagship Showcases (2-column: Live Playable Demo + Context) */
-    .showcase-list {
-      display: grid;
-      gap: 24px;
-    }
+    /* Interactive Flagship Showcases */
+    .showcase-list { display: grid; gap: 22px; }
     .showcase {
       display: grid;
       grid-template-columns: 1.05fr 1fr;
       gap: 24px;
       align-items: center;
-      background: var(--card);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
       padding: clamp(20px, 2.8vw, 30px);
       transition: border-color 0.25s;
     }
-    .showcase:hover { border-color: var(--border-gold); }
+    .showcase:hover { border-color: var(--gold-bright); }
 
     .sim-box {
-      background: #070a15;
-      border: 1.5px solid var(--border);
+      background: #060b1c;
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 16px;
-      min-height: 250px;
+      padding: 15px;
+      min-height: 252px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -328,15 +382,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 12px;
-      font-weight: 800;
-      color: var(--cyan);
+      font-weight: 700;
+      color: var(--hydro);
     }
     .sim-canvas {
       width: 100%;
-      height: 146px;
+      height: 148px;
       border-radius: 10px;
-      background: #0b1024;
+      background: #0a122a;
       display: block;
     }
     .sim-controls {
@@ -346,58 +401,60 @@
       align-items: center;
     }
     .sim-btn {
-      padding: 6px 10px;
-      border-radius: 7px;
-      border: 1.5px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
+      transition: background-color 0.18s, color 0.18s, border-color 0.18s;
     }
     .sim-btn:hover, .sim-btn.active {
-      background: var(--gold);
+      background: var(--gold-bright);
       color: var(--ink-dark);
-      border-color: var(--gold);
+      border-color: var(--gold-bright);
     }
     .sim-note { font-size: 12.5px; color: var(--muted); }
 
     .ctx h3 {
-      font-size: clamp(26px, 2.6vw, 34px);
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(24px, 2.5vw, 32px);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
+      line-height: 1.08;
+      color: var(--parchment);
     }
     .ctx .flow {
-      color: var(--gold);
-      font-weight: 800;
+      color: var(--gold-bright);
+      font-weight: 700;
       font-size: 14.5px;
       margin: 6px 0 12px;
     }
     .ctx p {
-      font-family: "Shippori Mincho B1", serif;
+      font-family: "Newsreader", Georgia, serif;
       color: var(--muted);
-      font-size: 16px;
+      font-size: 16.5px;
       line-height: 1.55;
     }
     .ctx .stat-line {
       margin-top: 14px;
       padding: 10px 14px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
+      background: rgba(216, 180, 103, 0.08);
+      border: 1px solid var(--line);
       font-size: 14px;
     }
-    .ctx .stat-line b { color: var(--cyan); font-size: 18px; margin-right: 8px; }
+    .ctx .stat-line b { color: var(--hydro); font-size: 17px; margin-right: 8px; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .tag {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(92, 225, 255, 0.1);
-      color: var(--cyan);
-      border: 1px solid rgba(92, 225, 255, 0.25);
+      border-radius: 999px;
+      background: rgba(127, 227, 255, 0.08);
+      color: var(--hydro);
+      border: 1px solid var(--line-soft);
     }
-    .disclaimer { font-size: 12px; color: rgba(246, 236, 212, 0.58); margin-top: 8px; }
+    .disclaimer { font-size: 12px; color: rgba(246, 236, 212, 0.6); margin-top: 8px; }
 
     /* Archive + About */
     .archive-grid {
@@ -406,8 +463,8 @@
       gap: 16px;
     }
     .mini-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 18px;
       display: flex;
@@ -415,23 +472,29 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .mini-card h3 { font-size: 20px; font-weight: 800; }
+    .mini-card h3 { font-family: "Cinzel", Georgia, serif; font-size: 19px; font-weight: 800; color: var(--gold-bright); }
     .mini-card p { font-size: 14.5px; color: var(--muted); }
 
     .end-grid {
       display: grid;
       grid-template-columns: 1fr 1.2fr 0.9fr;
-      gap: 24px;
+      gap: 22px;
       margin-top: 48px;
     }
-    .end-grid h2 { font-size: 24px; font-weight: 800; margin-bottom: 12px; color: var(--gold); }
-    .end-grid dt { font-weight: 800; font-size: 14px; color: var(--cyan); margin-top: 10px; }
+    .end-grid h2 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--gold-bright);
+    }
+    .end-grid dt { font-weight: 700; font-size: 14px; color: var(--hydro); margin-top: 10px; }
     .end-grid dd { font-size: 14.5px; color: var(--muted); }
 
     footer {
       margin-top: 48px;
       padding-top: 20px;
-      border-top: 1.5px solid var(--border);
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -457,19 +520,22 @@
   </style>
 </head>
 <body>
-  <canvas id="harbor" aria-label="Interactive animated night harbor sky — click anywhere in the background sky to launch fireworks"></canvas>
+  <canvas id="teyvat" aria-label="Interactive Teyvat Celestia sky — click anywhere in the background sky to send a five-star wish meteor"></canvas>
 
   <div class="shell">
     <header class="topbar interactive-zone">
       <a class="brand" href="#top">
-        <span class="seal" lang="ja">六</span>
-        <span>Sukesh</span>
+        <span class="primo-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,1 19,12 12,23 5,12" fill="#ffe59e"/><polygon points="12,6 15.5,12 12,18 8.5,12" fill="#7fe3ff"/></svg>
+        </span>
+        <span>SUKESH</span>
       </a>
       <nav class="nav" aria-label="Sections">
         <a href="https://awesomeizing.github.io/sukesh-portfolio/">Six Views (Main)</a>
-        <a href="#demos">Interactive Demos</a>
+        <a href="#demos">Playable Demos</a>
         <a href="#archive">Archive</a>
         <a href="#about">About</a>
+        <a href="https://github.com/awesomeizing" target="_blank" rel="noopener">GitHub Battle</a>
       </nav>
       <div class="controls">
         <button class="ctrl" id="sfxBtn" type="button" aria-pressed="false">SFX: Off</button>
@@ -482,35 +548,39 @@
       <section class="hero">
         <div class="panel hero-copy interactive-zone">
           <div>
-            <span class="kicker">BENGALURU · B.E. CSE '27 · CLICK SKY FOR FIREWORKS</span>
-            <h1>Software, and the case for it.</h1>
+            <div class="rank-line">Bengaluru · B.E. CSE (Aug 2027) · Click sky anywhere to summon a wish meteor</div>
+            <h1>Software, and the case for how it reaches people.</h1>
             <p class="intro">
-              I’m <strong>Sukesh</strong>. I build desktop video studios, zero-trust observability pipelines, IoT telemetry and ML benchmarks — and I plan how they reach real people. <strong>Six Views</strong> is my main portfolio; six other playable worlds tell the same story.
+              I am <strong>Sukesh</strong>. I build local-first desktop studios, ESP32 sensor fleets, zero-trust pipelines, and PyTorch models, then map the pricing and SEO case around them. <strong>Six Views</strong> is my main portfolio; six other playable worlds tell the same story.
             </p>
           </div>
-          <div>
-            <div class="btn-row">
-              <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/">Open Six Views (Main) ↗</a>
-              <a class="btn alt" href="#demos">Try Interactive Demos ↓</a>
-              <a class="btn alt" href="https://github.com/awesomeizing" target="_blank" rel="noopener">GitHub</a>
-              <a class="btn alt" href="https://www.linkedin.com/in/sukesh-%C3%B8-919b52320/" target="_blank" rel="noopener">LinkedIn</a>
-            </div>
+
+          <div class="wish-strip">
+            <div class="wish-result" id="wishResult">Wish Banner ready — summon a featured <b>5-Star</b> build or world.</div>
+            <button class="wish-btn" id="wishBtn" type="button">Make a Wish ×1 ★</button>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/">Open Six Views (Main)</a>
+            <a class="btn alt" href="#demos">Try Playable Demos</a>
+            <a class="btn alt" href="https://github.com/awesomeizing" target="_blank" rel="noopener">GitHub Profile</a>
+            <a class="btn alt" href="https://www.linkedin.com/in/sukesh-%C3%B8-919b52320/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
 
         <div class="panel worlds-box interactive-zone">
           <div class="stage-head">
-            <span>7 INTERACTIVE PORTFOLIO WORLDS</span>
-            <a href="worlds/index.html" style="font-size:13px;font-weight:700;color:var(--gold)">Compare all 7 ↗</a>
+            <span>Seven Portfolio Domains</span>
+            <a href="worlds/index.html" style="font-size:13px;font-weight:700;color:var(--gold-bright)">Compare all 7 worlds</a>
           </div>
           <div class="stage-frame">
             <img id="wImg" src="worlds/img/shot-woodblock.jpg" alt="Portfolio world preview" />
             <div class="stage-overlay">
               <div>
                 <h2 id="wTitle">Six Views · Woodblock</h2>
-                <p id="wDesc">Painted horizontal scroll past Mount Fuji. Each print inks itself in.</p>
+                <p id="wDesc">Main portfolio. Painted scroll past Mount Fuji with 14-pass inking and shoji case studies.</p>
               </div>
-              <a class="btn" id="wBtn" href="https://awesomeizing.github.io/sukesh-portfolio/">Enter World ↗</a>
+              <a class="btn" id="wBtn" href="https://awesomeizing.github.io/sukesh-portfolio/">Enter World</a>
             </div>
           </div>
           <div class="world-tabs" id="wTabs" role="tablist" aria-label="Select portfolio world"></div>
@@ -520,110 +590,110 @@
       <!-- INTERACTIVE PROJECT SHOWCASE -->
       <div class="sec-head" id="demos">
         <h2>Play with the 6 flagship builds</h2>
-        <p>Every project below has an interactive simulation you can click and test, paired with its real context and evidence links.</p>
+        <p>Each domain below runs a live simulation you can click and test alongside the project context and source links.</p>
       </div>
 
       <section class="showcase-list">
         <!-- 1: KLAY -->
-        <article class="showcase interactive-zone">
+        <article class="showcase interactive-zone" id="proj-klay">
           <div class="sim-box">
-            <div class="sim-head"><span>INTERACTIVE PIPELINE · KLAY</span><span id="klayBadge">STAGE 07 · REVIEW GATE</span></div>
+            <div class="sim-head"><span>Pipeline Simulator · KLAY</span><span id="klayBadge">07 Review Gate</span></div>
             <canvas class="sim-canvas" id="cvKlay"></canvas>
             <div class="sim-controls" id="klayControls"></div>
             <div class="sim-note" id="klayNote">Human-in-the-loop pause: nothing encodes until you approve the clip.</div>
           </div>
           <div class="ctx">
             <h3>KLAY</h3>
-            <div class="flow">hours of gameplay → vertical 9:16 Shorts</div>
-            <p>A local-first Windows desktop studio (Electron + React 19) that analyzes long gameplay recordings with persistent Faster-Whisper workers, picks NVENC/hybrid/CPU FFmpeg paths, draws matching captions via Puppeteer, and queues OAuth 2.0 uploads.</p>
-            <div class="stat-line"><b>10</b> pipeline stages with 1 human review gate before rendering</div>
+            <div class="flow">hours of gameplay into 9:16 vertical Shorts</div>
+            <p>Local-first Windows desktop studio (Electron + React 19) that analyzes long gameplay recordings with persistent Faster-Whisper workers, selects NVENC, hybrid, or CPU FFmpeg paths, renders synchronized captions via Puppeteer, and queues OAuth 2.0 uploads.</p>
+            <div class="stat-line"><b>10 stages</b> with 1 human review gate before final render</div>
             <div class="tags"><span class="tag">Electron</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">FFmpeg</span><span class="tag">Faster-Whisper</span><span class="tag">Puppeteer</span></div>
             <div class="btn-row">
-              <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/klay/">Case Study ↗</a>
-              <a class="btn alt" href="https://klay-beta.pages.dev" target="_blank" rel="noopener">Live Beta ↗</a>
+              <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/klay/">Case Study</a>
+              <a class="btn alt" href="https://klay-beta.pages.dev" target="_blank" rel="noopener">Live Beta</a>
             </div>
           </div>
         </article>
 
         <!-- 2: SmartBin+ -->
-        <article class="showcase interactive-zone">
+        <article class="showcase interactive-zone" id="proj-smartbin">
           <div class="sim-box">
-            <div class="sim-head"><span>INTERACTIVE ESP32 TELEMETRY · CLICK BINS TO FILL</span><span id="binBadge">4 BINS ONLINE</span></div>
+            <div class="sim-head"><span>ESP32 Telemetry · Click bins to fill</span><span id="binBadge">4 Bins Online</span></div>
             <canvas class="sim-canvas" id="cvBin" style="cursor:pointer"></canvas>
             <div class="sim-controls">
               <button class="sim-btn active" id="binDispatchBtn" type="button">Run Route Optimizer</button>
               <button class="sim-btn" id="binResetBtn" type="button">Reset Sensor Levels</button>
             </div>
-            <div class="sim-note" id="binNote">Server flags Filling at 50% and Full at 80%; route picks highest fill ÷ haversine distance.</div>
+            <div class="sim-note" id="binNote">Server flags Filling at 50% and Full at 80%; route scores highest fill over haversine distance.</div>
           </div>
           <div class="ctx">
             <h3>SmartBin+</h3>
-            <div class="flow">how full each bin is → a collection route</div>
-            <p>Team-led major project: one ESP32 reads four ultrasonic sensors over a TCA9548A multiplexer every 2 s, authenticates to Vercel serverless functions via `timingSafeEqual` every 60 s, stores readings in Firebase, and routes collection trucks.</p>
-            <div class="stat-line"><b>4 bins / ESP32</b> · 2 s local sense / 60 s server-validated upload</div>
+            <div class="flow">bin fill levels into a dispatch route</div>
+            <p>Team-led major project: one ESP32 reads four ultrasonic sensors over a TCA9548A multiplexer every 2 s, authenticates to Vercel serverless functions via timingSafeEqual every 60 s, writes readings to Firebase, and routes collection trucks.</p>
+            <div class="stat-line"><b>4 bins / ESP32</b> · 2 s local sense and 60 s server-validated upload</div>
             <div class="tags"><span class="tag">ESP32 C++</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Firebase</span><span class="tag">Vercel</span></div>
             <div class="btn-row">
-              <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/smartbin/">Case Study ↗</a>
-              <a class="btn alt" href="https://smart-bins-alpha.vercel.app" target="_blank" rel="noopener">Live App ↗</a>
-              <a class="btn alt" href="https://github.com/awesomeizing/SmartBin" target="_blank" rel="noopener">Code ↗</a>
+              <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/smartbin/">Case Study</a>
+              <a class="btn alt" href="https://smart-bins-alpha.vercel.app" target="_blank" rel="noopener">Live App</a>
+              <a class="btn alt" href="https://github.com/awesomeizing/SmartBin" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
         </article>
 
         <!-- 3: VeilOps -->
-        <article class="showcase interactive-zone">
+        <article class="showcase interactive-zone" id="proj-veilops">
           <div class="sim-box">
-            <div class="sim-head"><span>ZERO-TRUST SCRUBBER · TIER 1 → TIER 2</span><span id="veilBadge">SHIELD ACTIVE</span></div>
+            <div class="sim-head"><span>Zero-Trust Scrubber · Tier 1 to Tier 2</span><span id="veilBadge">Shield Active</span></div>
             <canvas class="sim-canvas" id="cvVeil"></canvas>
             <div class="sim-controls">
               <button class="sim-btn active" id="veilToggle" type="button">Scrubber: ON (Local Redaction)</button>
               <button class="sim-btn" id="veilInject" type="button">Inject Secret Log</button>
             </div>
-            <div class="sim-note" id="veilNote">Raw credentials are scrubbed locally before the SHA-256 Signal Passport leaves Tier 1.</div>
+            <div class="sim-note" id="veilNote">Sensitive credentials are scrubbed locally before the SHA-256 Signal Passport leaves Tier 1.</div>
           </div>
           <div class="ctx">
             <h3>VeilOps</h3>
-            <div class="flow">raw logs → allow-listed metadata safe to send</div>
-            <p>Built for CICADA 2026: raw logs and secrets never leave the customer perimeter. A local collector scrubs sensitive patterns into a SQLite WAL outbox and seals every egress batch with a canonical SHA-256 Signal Passport.</p>
-            <div class="stat-line"><b>54 tests</b> verifying local redaction, isolation, and WAL replay</div>
+            <div class="flow">raw logs into allow-listed egress metadata</div>
+            <p>Built for CICADA 2026 so raw customer logs and credentials stay inside the local perimeter. A Tier 1 collector scrubs sensitive patterns into a SQLite WAL outbox and seals every egress batch with a canonical SHA-256 Signal Passport.</p>
+            <div class="stat-line"><b>54 tests</b> checking local redaction, isolation, and WAL replay</div>
             <div class="tags"><span class="tag">Node.js</span><span class="tag">SQLite WAL</span><span class="tag">Supabase</span><span class="tag">SHA-256</span><span class="tag">node:test</span></div>
             <div class="btn-row">
-              <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/veilops/">Case Study ↗</a>
-              <a class="btn alt" href="https://hackathon-web-teal.vercel.app" target="_blank" rel="noopener">Live App ↗</a>
-              <a class="btn alt" href="https://github.com/awesomeizing/Hackathon" target="_blank" rel="noopener">Code ↗</a>
+              <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/veilops/">Case Study</a>
+              <a class="btn alt" href="https://hackathon-web-teal.vercel.app" target="_blank" rel="noopener">Live App</a>
+              <a class="btn alt" href="https://github.com/awesomeizing/Hackathon" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
         </article>
 
         <!-- 4: Apparel Classification -->
-        <article class="showcase interactive-zone">
+        <article class="showcase interactive-zone" id="proj-apparel">
           <div class="sim-box">
-            <div class="sim-head"><span>XAI MODEL INSPECTOR · MOVE CURSOR OVER GARMENT</span><span id="appBadge">ViT-B/16 · 86.47%</span></div>
+            <div class="sim-head"><span>XAI Model Inspector · Hover garment</span><span id="appBadge">ViT-B/16 (86.47%)</span></div>
             <canvas class="sim-canvas" id="cvApp" style="cursor:crosshair"></canvas>
             <div class="sim-controls">
               <button class="sim-btn active" data-model="vit" type="button">ViT-B/16 (86.47%)</button>
               <button class="sim-btn" data-model="res" type="button">ResNet-50 (85.81%)</button>
               <button class="sim-btn" data-model="mob" type="button">MobileNetV3 (78.71%)</button>
             </div>
-            <div class="sim-note" id="appNote">Grad-CAM &amp; attention rollout verify focus on collar, embroidery and drape.</div>
+            <div class="sim-note" id="appNote">Grad-CAM and attention rollout verify focus on collar, embroidery, and drape.</div>
           </div>
           <div class="ctx">
             <h3>Apparel Classification</h3>
-            <div class="flow">a garment photo → Indian, Western or Indo-Western</div>
-            <p>Benchmarked three model families on 2,998 standardized garment images (256×256 letterboxed) and checked predictions with Grad-CAM and ViT attention rollout so accuracy wasn’t driven by background artifacts.</p>
+            <div class="flow">garment photo into Indian, Western, or Indo-Western</div>
+            <p>Benchmarked three model families across 2,998 standardized 256×256 letterboxed garment images and inspected predictions with Grad-CAM and ViT attention rollout so scores reflected real clothing cues rather than background pixels.</p>
             <div class="stat-line"><b>86.47%</b> accuracy on 451 held-out images · 18 pytest cases</div>
             <div class="tags"><span class="tag">PyTorch</span><span class="tag">ViT-B/16</span><span class="tag">Grad-CAM</span><span class="tag">Attention Rollout</span><span class="tag">pytest</span></div>
             <div class="btn-row">
-              <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/apparel-classification/">Case Study ↗</a>
-              <a class="btn alt" href="https://github.com/awesomeizing/Apparel-Classification" target="_blank" rel="noopener">Code ↗</a>
+              <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/apparel-classification/">Case Study</a>
+              <a class="btn alt" href="https://github.com/awesomeizing/Apparel-Classification" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
         </article>
 
         <!-- 5: AeroRun -->
-        <article class="showcase interactive-zone">
+        <article class="showcase interactive-zone" id="proj-aerorun">
           <div class="sim-box">
-            <div class="sim-head"><span>META ADS CPA SIMULATOR (SIMULATED)</span><span id="aeroBadge">BASE · ₹1,695 CPA</span></div>
+            <div class="sim-head"><span>Meta Ads CPA Simulator (Simulated)</span><span id="aeroBadge">Base · ₹1,695 CPA</span></div>
             <canvas class="sim-canvas" id="cvAero"></canvas>
             <div class="sim-controls">
               <button class="sim-btn" data-scen="cons" type="button">Conservative (₹1,920)</button>
@@ -634,24 +704,24 @@
           </div>
           <div class="ctx">
             <h3>AeroRun</h3>
-            <div class="flow">a fictional sneaker → a 30-day launch &amp; paid media model</div>
-            <p>Full go-to-market blueprint for a fictional ₹5,999 running shoe: 32-page strategy, 12-slide deck, 30-day social calendar with 8 Reel scripts and 50 designed creatives, plus three Meta Ads sensitivity models.</p>
+            <div class="flow">fictional sneaker into a 30-day launch and paid media plan</div>
+            <p>Full go-to-market plan for a fictional ₹5,999 running shoe: 32-page strategy document, 12-slide deck, 30-day social calendar with 8 Reel scripts and 50 designed creatives, paired with three Meta Ads sensitivity models.</p>
             <div class="stat-line"><b>50 creatives</b> · ₹1,695 expected CPA vs ₹1,738 break-even</div>
             <p class="disclaimer">Fictional product; all performance figures are simulated from stated assumptions. Not affiliated with Nike, Inc.</p>
             <div class="tags"><span class="tag">GTM Strategy</span><span class="tag">Meta Ads</span><span class="tag">Excel Models</span><span class="tag">50 Creatives</span></div>
             <div class="btn-row">
-              <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/aerorun/">Case Study ↗</a>
-              <a class="btn alt" href="https://github.com/awesomeizing/AeroRun" target="_blank" rel="noopener">Plan ↗</a>
-              <a class="btn alt" href="https://github.com/awesomeizing/AeroRun-Meta-Ads" target="_blank" rel="noopener">Ads ↗</a>
-              <a class="btn alt" href="https://github.com/awesomeizing/AeroRun-Social" target="_blank" rel="noopener">Social ↗</a>
+              <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/aerorun/">Case Study</a>
+              <a class="btn alt" href="https://github.com/awesomeizing/AeroRun" target="_blank" rel="noopener">Plan</a>
+              <a class="btn alt" href="https://github.com/awesomeizing/AeroRun-Meta-Ads" target="_blank" rel="noopener">Ads</a>
+              <a class="btn alt" href="https://github.com/awesomeizing/AeroRun-Social" target="_blank" rel="noopener">Social</a>
             </div>
           </div>
         </article>
 
         <!-- 6: Comet SEO Audit -->
-        <article class="showcase interactive-zone">
+        <article class="showcase interactive-zone" id="proj-comet">
           <div class="sim-box">
-            <div class="sim-head"><span>CRAWL &amp; LIGHTHOUSE INSPECTOR</span><span id="cometBadge">28 PAGES CRAWLED</span></div>
+            <div class="sim-head"><span>Crawl &amp; Lighthouse Inspector</span><span id="cometBadge">28 Pages Crawled</span></div>
             <canvas class="sim-canvas" id="cvComet" style="cursor:pointer"></canvas>
             <div class="sim-controls">
               <button class="sim-btn active" data-tab="alt" type="button">Missing Alt (825/1,444)</button>
@@ -662,14 +732,14 @@
           </div>
           <div class="ctx">
             <h3>Comet SEO Audit</h3>
-            <div class="flow">a Python crawl of a real store → a 90-day fix roadmap</div>
-            <p>Crawled wearcomet.com with Python, ran Lighthouse across its three core templates, quantified missing image alt attributes and missing meta descriptions, and packaged fixes into an 8-tab Excel workbook and 3 SEO articles.</p>
+            <div class="flow">Python store crawl into a 90-day fix roadmap</div>
+            <p>Crawled wearcomet.com with Python, ran Lighthouse across its three main page templates, measured missing image alt text and missing meta descriptions, and compiled fixes into an 8-tab Excel workbook and 3 SEO articles.</p>
             <div class="stat-line"><b>825 of 1,444</b> images lacked alt text (57.1%) across audited pages</div>
             <p class="disclaimer">Independent educational audit. Not commissioned by or endorsed by Comet (Treqinox Private Limited).</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">Lighthouse</span><span class="tag">Technical SEO</span><span class="tag">8-Tab Workbook</span></div>
             <div class="btn-row">
-              <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/comet-seo-audit/">Case Study ↗</a>
-              <a class="btn alt" href="https://github.com/awesomeizing/Comet-SEO-Audit" target="_blank" rel="noopener">Code ↗</a>
+              <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/comet-seo-audit/">Case Study</a>
+              <a class="btn alt" href="https://github.com/awesomeizing/Comet-SEO-Audit" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
         </article>
@@ -685,21 +755,21 @@
         <article class="mini-card">
           <div>
             <h3>EmoCraft</h3>
-            <p style="margin-top:6px">Local facial-expression recognition for photos and video using Python, ONNX Runtime, YuNet face detection and Streamlit.</p>
+            <p style="margin-top:6px">Local facial-expression recognition for photos and video using Python, ONNX Runtime, YuNet face detection, and Streamlit.</p>
           </div>
           <div class="btn-row" style="margin-top:0">
-            <a class="btn alt" href="https://github.com/awesomeizing/EmoCraft" target="_blank" rel="noopener">GitHub Repo ↗</a>
+            <a class="btn alt" href="https://github.com/awesomeizing/EmoCraft" target="_blank" rel="noopener">GitHub Repo</a>
           </div>
         </article>
 
         <article class="mini-card">
           <div>
             <h3>TextScan</h3>
-            <p style="margin-top:6px">Browser-only heuristic detector comparing human vs AI writing patterns with highlighted token signals and history.</p>
+            <p style="margin-top:6px">Browser-only heuristic detector comparing human vs AI writing patterns with highlighted token signals and local history.</p>
           </div>
           <div class="btn-row" style="margin-top:0">
-            <a class="btn" href="https://detect-human-vs-machine.vercel.app" target="_blank" rel="noopener">Live App ↗</a>
-            <a class="btn alt" href="https://github.com/awesomeizing/Detect-human-vs-machine" target="_blank" rel="noopener">Repo ↗</a>
+            <a class="btn" href="https://detect-human-vs-machine.vercel.app" target="_blank" rel="noopener">Live App</a>
+            <a class="btn alt" href="https://github.com/awesomeizing/Detect-human-vs-machine" target="_blank" rel="noopener">Repo</a>
           </div>
         </article>
 
@@ -709,7 +779,7 @@
             <p style="margin-top:6px">Sony Bravia-inspired Android TV launcher built with Kotlin and Gradle.</p>
           </div>
           <div class="btn-row" style="margin-top:0">
-            <a class="btn alt" href="https://github.com/awesomeizing/Bravia-ui" target="_blank" rel="noopener">GitHub Repo ↗</a>
+            <a class="btn alt" href="https://github.com/awesomeizing/Bravia-ui" target="_blank" rel="noopener">GitHub Repo</a>
           </div>
         </article>
       </section>
@@ -728,7 +798,7 @@
         </div>
 
         <div class="panel">
-          <h2>Stack (verified in repos)</h2>
+          <h2>Verified Stack</h2>
           <dl>
             <dt>Engineering</dt><dd>TypeScript, JavaScript &amp; Node.js, Python, C++ on ESP32, SQL, Kotlin</dd>
             <dt>Systems &amp; Data</dt><dd>REST APIs, OAuth 2.0, PostgreSQL, SQLite WAL, Supabase, Firebase, node:test &amp; pytest</dd>
@@ -739,7 +809,7 @@
 
         <div class="panel">
           <h2>Contact</h2>
-          <p style="color:var(--muted);font-size:15.5px">Looking for engineering and growth internships.</p>
+          <p style="color:var(--muted);font-size:15.5px">Open to engineering and growth internships.</p>
           <div class="btn-row">
             <a class="btn" href="mailto:awesomeizing@gmail.com">awesomeizing@gmail.com</a>
             <a class="btn alt" href="https://github.com/awesomeizing" target="_blank" rel="noopener">GitHub</a>
@@ -750,8 +820,8 @@
     </main>
 
     <footer>
-      <span>Every claim links to its evidence. Main portfolio: <a href="https://awesomeizing.github.io/sukesh-portfolio/">Six Views</a></span>
-      <span><a href="worlds/index.html">Compare all 7 portfolio worlds ↗</a></span>
+      <span>Every claim links to evidence. Main portfolio: <a href="https://awesomeizing.github.io/sukesh-portfolio/">Six Views</a></span>
+      <span><a href="https://github.com/awesomeizing" target="_blank" rel="noopener">Pikachu vs Charizard Activity Arena on GitHub</a> · <a href="worlds/index.html">Compare all 7 worlds</a></span>
     </footer>
   </div>
 
@@ -772,12 +842,18 @@
           o.connect(g).connect(ac.destination); o.start(now); o.stop(now + dur);
         } catch {}
       };
+      const playWishChime = () => {
+        if (!sfxOn) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          setTimeout(() => playTone(freq, freq * 1.12, 0.28, 'sine', 0.08), idx * 75);
+        });
+      };
       const sfxBtn = document.getElementById('sfxBtn');
       sfxBtn.onclick = () => {
         sfxOn = !sfxOn;
         sfxBtn.textContent = sfxOn ? 'SFX: On' : 'SFX: Off';
         sfxBtn.setAttribute('aria-pressed', String(sfxOn));
-        if (sfxOn) playTone(440, 880, 0.1);
+        if (sfxOn) playWishChime();
       };
       const motionBtn = document.getElementById('motionBtn');
       const syncMotion = () => {
@@ -787,36 +863,59 @@
       syncMotion();
       motionBtn.onclick = () => { moving = !moving; syncMotion(); };
 
-      /* ---------- 1. Background Woodblock Night Harbor Canvas ---------- */
-      const hb = document.getElementById('harbor'), hx = hb.getContext('2d');
+      /* ---------- 1. Background Teyvat Celestia Sky & Wish Meteors ---------- */
+      const sky = document.getElementById('teyvat'), sx = sky.getContext('2d');
       let W = 0, H = 0, dpr = 1, t = 0, last = performance.now();
-      const stars = Array.from({ length: 90 }, (_, i) => ({ x: (i * 0.618) % 1, y: (i * 0.382) % 0.62, r: (i % 2) + 0.8, p: i }));
-      const petals = Array.from({ length: 24 }, (_, i) => ({ x: Math.random(), y: Math.random(), s: 2 + (i % 3), sp: 0.02 + (i % 4) * 0.01 }));
-      const fireworks = [];
+      const stars = Array.from({ length: 110 }, (_, i) => ({
+        x: (i * 0.618033) % 1,
+        y: (i * 0.381966) % 0.68,
+        r: (i % 3 === 0 ? 1.8 : 1.0),
+        p: i,
+      }));
+      const crystalflies = Array.from({ length: 20 }, (_, i) => ({
+        x: (i * 0.271) % 1,
+        y: 0.15 + ((i * 0.413) % 0.7),
+        sp: 0.015 + (i % 5) * 0.006,
+        phase: i * 1.1,
+        col: i % 2 ? '#ffe59e' : '#7fe3ff',
+      }));
+      const meteors = [];
 
       const fitBg = () => {
         dpr = Math.min(devicePixelRatio || 1, 1.5);
         W = innerWidth; H = innerHeight;
-        hb.width = Math.floor(W * dpr); hb.height = Math.floor(H * dpr);
-        hx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sky.width = Math.floor(W * dpr); sky.height = Math.floor(H * dpr);
+        sx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
       fitBg();
       addEventListener('resize', fitBg, { passive: true });
-      hb.addEventListener('click', (e) => {
-        fireworks.push({ x: e.clientX, y: e.clientY, born: t, col: ['#ffc65c', '#ff5e78', '#5ce1ff', '#4ce0a0'][fireworks.length % 4] });
-        if (fireworks.length > 10) fireworks.shift();
-        playTone(300, 920, 0.22, 'sine', 0.12);
+
+      const spawnWishMeteor = (tx = W * 0.65, ty = H * 0.42) => {
+        meteors.push({
+          sx: Math.max(40, tx - 380),
+          sy: -40,
+          tx,
+          ty,
+          born: t,
+          col: meteors.length % 3 === 0 ? '#7fe3ff' : '#ffe59e',
+        });
+        if (meteors.length > 10) meteors.shift();
+      };
+
+      sky.addEventListener('click', (e) => {
+        spawnWishMeteor(e.clientX, e.clientY);
+        playWishChime();
       });
 
-      /* ---------- 2. 7 Worlds Selector ---------- */
+      /* ---------- 2. 7 Worlds Selector & Make a Wish Feature ---------- */
       const WORLDS = [
-        { title: 'Six Views · Woodblock', short: 'Six Views ★', desc: 'Main portfolio. Painted scroll past Mount Fuji with 14-pass inking & shoji case studies.', img: 'worlds/img/shot-woodblock.jpg', url: 'https://awesomeizing.github.io/sukesh-portfolio/', cta: 'Open Six Views ↗' },
-        { title: 'Island World', short: 'Island 3D', desc: 'Fly a seaplane across six islands and land on any project.', img: 'worlds/img/shot-island.jpg', url: 'worlds/island.html', cta: 'Launch Island ↗' },
-        { title: 'The Sukesh Arc', short: 'Anime', desc: 'Six anime characters present one build each with eye-flare cut-ins.', img: 'worlds/img/shot-anime.jpg', url: 'worlds/anime.html', cta: 'Launch Anime ↗' },
-        { title: 'Manga Volume One', short: 'Manga', desc: 'Slanted comic panels in black ink, red and halftone dots.', img: 'worlds/img/shot-manga.jpg', url: 'worlds/manga.html', cta: 'Launch Manga ↗' },
-        { title: 'Night Train', short: 'Train', desc: 'Scroll from sunset to sunrise past six station landmarks.', img: 'worlds/img/shot-train.jpg', url: 'worlds/train.html', cta: 'Launch Train ↗' },
-        { title: 'Sukesh Records', short: 'Records', desc: 'Pick a vinyl sleeve from the crate and drag the record to scratch.', img: 'worlds/img/shot-records.jpg', url: 'worlds/records.html', cta: 'Launch Records ↗' },
-        { title: 'Sukesh Town', short: 'Pixel Game', desc: 'Playable 2D platformer: walk, jump, grab coins and enter buildings.', img: 'worlds/img/shot-pixel.jpg', url: 'worlds/pixel.html', cta: 'Launch Pixel ↗' },
+        { title: 'Six Views · Woodblock', short: 'Six Views ★', desc: 'Main portfolio. Painted scroll past Mount Fuji with 14-pass inking and shoji case studies.', img: 'worlds/img/shot-woodblock.jpg', url: 'https://awesomeizing.github.io/sukesh-portfolio/', cta: 'Open Six Views' },
+        { title: 'Island World', short: 'Island 3D', desc: 'Fly a seaplane across six islands and land on any project.', img: 'worlds/img/shot-island.jpg', url: 'worlds/island.html', cta: 'Launch Island' },
+        { title: 'The Sukesh Arc', short: 'Anime', desc: 'Six anime characters present one build each with eye-flare cut-ins.', img: 'worlds/img/shot-anime.jpg', url: 'worlds/anime.html', cta: 'Launch Anime' },
+        { title: 'Manga Volume One', short: 'Manga', desc: 'Slanted comic panels in black ink, red, and halftone dots.', img: 'worlds/img/shot-manga.jpg', url: 'worlds/manga.html', cta: 'Launch Manga' },
+        { title: 'Night Train', short: 'Train', desc: 'Scroll from sunset to sunrise past six station landmarks.', img: 'worlds/img/shot-train.jpg', url: 'worlds/train.html', cta: 'Launch Train' },
+        { title: 'Sukesh Records', short: 'Records', desc: 'Pick a vinyl sleeve from the crate and drag the record to scratch.', img: 'worlds/img/shot-records.jpg', url: 'worlds/records.html', cta: 'Launch Records' },
+        { title: 'Sukesh Town', short: 'Pixel Game', desc: 'Playable 2D platformer: walk, jump, grab coins, and enter buildings.', img: 'worlds/img/shot-pixel.jpg', url: 'worlds/pixel.html', cta: 'Launch Pixel' },
       ];
       const wImg = document.getElementById('wImg'), wTitle = document.getElementById('wTitle'), wDesc = document.getElementById('wDesc'), wBtn = document.getElementById('wBtn'), wTabs = document.getElementById('wTabs');
       const selectWorld = (i) => {
@@ -834,8 +933,27 @@
       });
       selectWorld(0);
 
+      const WISH_POOL = [
+        { label: 'KLAY (Local AI Video Studio)', action: () => document.getElementById('proj-klay').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
+        { label: 'Six Views (Main Portfolio)', action: () => selectWorld(0) },
+        { label: 'SmartBin+ (ESP32 Fleet & Route)', action: () => document.getElementById('proj-smartbin').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
+        { label: 'VeilOps (Zero-Trust Scrubber)', action: () => document.getElementById('proj-veilops').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
+        { label: 'Apparel Classification (ViT-B/16)', action: () => document.getElementById('proj-apparel').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
+        { label: 'Island 3D (Interactive World)', action: () => selectWorld(1) },
+        { label: 'Sukesh Town (Pixel RPG)', action: () => selectWorld(6) },
+      ];
+      let wishCursor = 0;
+      const wishResult = document.getElementById('wishResult');
+      document.getElementById('wishBtn').onclick = () => {
+        const pick = WISH_POOL[wishCursor % WISH_POOL.length];
+        wishCursor++;
+        spawnWishMeteor(W * 0.72, H * 0.34);
+        playWishChime();
+        wishResult.innerHTML = `★★★★★ <b>Summoned:</b> ${pick.label}`;
+        pick.action();
+      };
+
       /* ---------- 3. Interactive Project Demos ---------- */
-      // Helper to size small canvases crisply
       const prep = (id) => {
         const c = document.getElementById(id), g = c.getContext('2d');
         const resize = () => {
@@ -864,7 +982,7 @@
         b.onclick = () => {
           kIdx = i; kSlice = 1;
           [...kControls.children].forEach((x, j) => x.classList.toggle('active', j === i));
-          kBadge.textContent = name.toUpperCase(); kNote.textContent = note;
+          kBadge.textContent = name; kNote.textContent = note;
           playTone(380 + i * 60, 560 + i * 60, 0.09);
         };
         kControls.appendChild(b);
@@ -879,7 +997,7 @@
         const idx = Math.min(3, Math.max(0, Math.floor((x / w) * 4)));
         bins[idx] = bins[idx] >= 90 ? 15 : Math.min(98, bins[idx] + 22);
         routePulse = 1;
-        document.getElementById('binNote').textContent = `Bin ${idx + 1} now at ${bins[idx]}% (${bins[idx] >= 80 ? 'FULL' : bins[idx] >= 50 ? 'FILLING' : 'OK'}).`;
+        document.getElementById('binNote').textContent = `Bin ${idx + 1} now at ${bins[idx]}% (${bins[idx] >= 80 ? 'Full' : bins[idx] >= 50 ? 'Filling' : 'OK'}).`;
         playTone(500 + bins[idx] * 4, 720, 0.09);
       };
       document.getElementById('binDispatchBtn').onclick = () => { routePulse = 1; playTone(320, 640, 0.14); };
@@ -893,7 +1011,7 @@
         veilOn = !veilOn;
         e.target.textContent = veilOn ? 'Scrubber: ON (Local Redaction)' : 'Scrubber: OFF (Raw Bypass)';
         e.target.classList.toggle('active', veilOn);
-        document.getElementById('veilBadge').textContent = veilOn ? 'SHIELD ACTIVE' : 'UNSCRUBBED';
+        document.getElementById('veilBadge').textContent = veilOn ? 'Shield Active' : 'Unscrubbed';
         playTone(veilOn ? 620 : 240, veilOn ? 840 : 180, 0.1);
       };
       document.getElementById('veilInject').onclick = () => {
@@ -922,15 +1040,15 @@
       const [cR, gR] = prep('cvAero');
       let aeroScen = 'base', aeroBoost = 0;
       const SCENS = {
-        cons: { cpa: 1920, sp: 1.0, col: '#ff5e78', label: 'CONSERVATIVE · ₹1,920 CPA (ABOVE ₹1,738 BREAK-EVEN)' },
-        base: { cpa: 1695, sp: 1.8, col: '#ffc65c', label: 'BASE · ₹1,695 CPA (PROFITABLE VS ₹1,738)' },
-        aggr: { cpa: 1410, sp: 2.8, col: '#4ce0a0', label: 'OPTIMISTIC · ₹1,410 CPA (HIGH ROAS)' },
+        cons: { cpa: 1920, sp: 1.0, col: '#ff7364', label: 'Conservative · ₹1,920 CPA' },
+        base: { cpa: 1695, sp: 1.8, col: '#ffe59e', label: 'Base · ₹1,695 CPA' },
+        aggr: { cpa: 1410, sp: 2.8, col: '#6ee7d8', label: 'Optimistic · ₹1,410 CPA' },
       };
       document.querySelectorAll('[data-scen]').forEach((b) => {
         b.onclick = () => {
           aeroScen = b.dataset.scen; aeroBoost = 1;
           document.querySelectorAll('[data-scen]').forEach((x) => x.classList.toggle('active', x === b));
-          document.getElementById('aeroBadge').textContent = SCENS[aeroScen].label.split(' (')[0];
+          document.getElementById('aeroBadge').textContent = SCENS[aeroScen].label;
           playTone(400, 820, 0.12);
         };
       });
@@ -943,77 +1061,153 @@
         b.onclick = () => {
           cometTab = b.dataset.tab; cometSweep = 0;
           document.querySelectorAll('[data-tab]').forEach((x) => x.classList.toggle('active', x === b));
-          document.getElementById('cometBadge').textContent = b.textContent.toUpperCase();
+          document.getElementById('cometBadge').textContent = b.textContent;
           playTone(500, 700, 0.08);
         };
       });
 
       /* ---------- Unified Animation Loop ---------- */
       const TAU = Math.PI * 2;
+      const drawPrimogem = (ctx, x, y, r, fill) => {
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        ctx.moveTo(x, y - r);
+        ctx.lineTo(x + r * 0.68, y);
+        ctx.lineTo(x, y + r);
+        ctx.lineTo(x - r * 0.68, y);
+        ctx.closePath();
+        ctx.fill();
+      };
+
       const tick = (now) => {
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
         if (moving) { t += dt; cometSweep = (cometSweep + dt * 0.45) % 1.3; }
         kSlice *= 0.92; routePulse *= 0.94; aeroBoost *= 0.94;
 
-        // 0. Harbor Background
-        const skyG = hx.createLinearGradient(0, 0, 0, H);
-        skyG.addColorStop(0, '#070a15'); skyG.addColorStop(0.65, '#111a3b'); skyG.addColorStop(1, '#251a3c');
-        hx.fillStyle = skyG; hx.fillRect(0, 0, W, H);
-        hx.fillStyle = '#fff3d6';
+        // 0. Teyvat Celestia Background
+        const skyG = sx.createLinearGradient(0, 0, 0, H);
+        skyG.addColorStop(0, '#060b1c');
+        skyG.addColorStop(0.55, '#112248');
+        skyG.addColorStop(1, '#1d365c');
+        sx.fillStyle = skyG;
+        sx.fillRect(0, 0, W, H);
+
+        // Stars
+        sx.fillStyle = '#fff3d6';
         stars.forEach((s) => {
-          hx.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(t * 1.2 + s.p));
-          hx.fillRect(s.x * W, s.y * H, s.r, s.r);
+          sx.globalAlpha = 0.25 + 0.65 * Math.abs(Math.sin(t * 1.1 + s.p));
+          drawPrimogem(sx, s.x * W, s.y * H, s.r * 2.2, '#ffe8b3');
         });
-        hx.globalAlpha = 1;
-        // Moon + Fuji
-        const mx = W * 0.82, my = H * 0.28;
-        hx.fillStyle = 'rgba(230, 69, 69, 0.16)'; hx.beginPath(); hx.arc(mx, my, 92, 0, TAU); hx.fill();
-        hx.fillStyle = '#e64545'; hx.beginPath(); hx.arc(mx, my, 44, 0, TAU); hx.fill();
-        hx.fillStyle = '#152044';
-        hx.beginPath(); hx.moveTo(W * 0.56, H * 0.78); hx.lineTo(W * 0.78, H * 0.38); hx.lineTo(W * 0.86, H * 0.38); hx.lineTo(W * 1.04, H * 0.78); hx.closePath(); hx.fill();
-        // Waves
-        for (let l = 0; l < 2; l++) {
-          hx.fillStyle = l ? '#0b1024' : '#152c52';
-          hx.beginPath(); hx.moveTo(0, H);
-          const base = H * (0.76 + l * 0.08);
-          for (let x = 0; x <= W + 24; x += 24) hx.lineTo(x, base + Math.sin(x * 0.008 + t * (1.1 + l * 0.4)) * 12);
-          hx.lineTo(W, H); hx.closePath(); hx.fill();
-        }
-        // Petals
-        hx.fillStyle = '#ff9fcd';
-        petals.forEach((p) => {
-          if (moving) { p.y = (p.y + p.sp * dt) % 1; p.x = (p.x + 0.015 * dt) % 1; }
-          hx.globalAlpha = 0.65; hx.fillRect(p.x * W, p.y * H, p.s, p.s);
-        });
-        hx.globalAlpha = 1;
-        // Fireworks
-        for (let i = fireworks.length - 1; i >= 0; i--) {
-          const fw = fireworks[i], age = t - fw.born;
-          if (age > 1.2) { fireworks.splice(i, 1); continue; }
-          const k = age / 1.2;
-          hx.save(); hx.globalAlpha = 1 - k; hx.strokeStyle = fw.col; hx.lineWidth = 2.5 * (1 - k);
-          hx.beginPath(); hx.arc(fw.x, fw.y, 12 + k * 110, 0, TAU); hx.stroke();
-          for (let j = 0; j < 8; j++) {
-            const a = (j / 8) * TAU; hx.fillStyle = fw.col;
-            hx.fillRect(fw.x + Math.cos(a) * (10 + k * 96), fw.y + Math.sin(a) * (10 + k * 96), 3, 3);
+        sx.globalAlpha = 1;
+
+        // Rotating Celestia Astrolabe & Floating Isle (Right horizon)
+        const ax = W * 0.8, ay = H * 0.34, ar = Math.min(W, H) * 0.19;
+        sx.save();
+        sx.translate(ax, ay);
+        sx.strokeStyle = 'rgba(216, 180, 103, 0.25)';
+        sx.lineWidth = 1.5;
+        sx.rotate(t * 0.08);
+        sx.setLineDash([12, 8]);
+        sx.beginPath(); sx.arc(0, 0, ar, 0, TAU); sx.stroke();
+        sx.rotate(-t * 0.14);
+        sx.setLineDash([6, 10]);
+        sx.strokeStyle = 'rgba(127, 227, 255, 0.22)';
+        sx.beginPath(); sx.arc(0, 0, ar * 0.72, 0, TAU); sx.stroke();
+        sx.setLineDash([]);
+        sx.restore();
+
+        // Floating Celestia Sky Island
+        const bob = Math.sin(t * 0.9) * 8;
+        sx.save();
+        sx.translate(ax, ay + bob);
+        sx.fillStyle = 'rgba(10, 18, 42, 0.78)';
+        sx.strokeStyle = 'rgba(216, 180, 103, 0.45)';
+        sx.lineWidth = 1.4;
+        sx.beginPath();
+        sx.moveTo(-70, 6);
+        sx.lineTo(0, -14);
+        sx.lineTo(74, 4);
+        sx.lineTo(36, 46);
+        sx.lineTo(-4, 62);
+        sx.lineTo(-44, 40);
+        sx.closePath();
+        sx.fill();
+        sx.stroke();
+        sx.fillStyle = 'rgba(255, 229, 158, 0.6)';
+        sx.fillRect(-16, -34, 8, 24);
+        sx.fillRect(10, -40, 8, 30);
+        sx.restore();
+
+        // Horizon silhouette mountains
+        sx.fillStyle = '#091229';
+        sx.beginPath();
+        sx.moveTo(0, H);
+        sx.lineTo(0, H * 0.84);
+        sx.quadraticCurveTo(W * 0.22, H * 0.74, W * 0.46, H * 0.84);
+        sx.quadraticCurveTo(W * 0.74, H * 0.72, W, H * 0.81);
+        sx.lineTo(W, H);
+        sx.closePath();
+        sx.fill();
+
+        // Crystalflies
+        crystalflies.forEach((c) => {
+          if (moving) {
+            c.y -= c.sp * dt * 0.8;
+            c.x += Math.sin(t * 1.4 + c.phase) * 0.008 * dt;
+            if (c.y < -0.05) c.y = 1.05;
           }
-          hx.restore();
+          const cx = ((c.x % 1) + 1) % 1 * W, cy = c.y * H;
+          sx.globalAlpha = 0.5 + 0.4 * Math.sin(t * 3 + c.phase);
+          drawPrimogem(sx, cx, cy, 4.5, c.col);
+        });
+        sx.globalAlpha = 1;
+
+        // 5-Star Wish Meteors
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i], age = t - m.born;
+          if (age > 1.35) { meteors.splice(i, 1); continue; }
+          if (age < 0.55) {
+            const p = age / 0.55;
+            const px = m.sx + (m.tx - m.sx) * p;
+            const py = m.sy + (m.ty - m.sy) * p;
+            const tx = m.sx + (m.tx - m.sx) * Math.max(0, p - 0.18);
+            const ty = m.sy + (m.ty - m.sy) * Math.max(0, p - 0.18);
+            const g = sx.createLinearGradient(tx, ty, px, py);
+            g.addColorStop(0, 'transparent');
+            g.addColorStop(1, m.col);
+            sx.strokeStyle = g;
+            sx.lineWidth = 4.5;
+            sx.beginPath(); sx.moveTo(tx, ty); sx.lineTo(px, py); sx.stroke();
+            drawPrimogem(sx, px, py, 7, '#ffffff');
+          } else {
+            const k = (age - 0.55) / 0.8;
+            sx.save();
+            sx.globalAlpha = 1 - k;
+            sx.strokeStyle = m.col;
+            sx.lineWidth = 2.5 * (1 - k);
+            sx.beginPath(); sx.arc(m.tx, m.ty, 10 + k * 96, 0, TAU); sx.stroke();
+            for (let j = 0; j < 8; j++) {
+              const a = (j / 8) * TAU + k;
+              drawPrimogem(sx, m.tx + Math.cos(a) * (14 + k * 84), m.ty + Math.sin(a) * (14 + k * 84), 4 * (1 - k) + 1, m.col);
+            }
+            sx.restore();
+          }
         }
 
         // 1. KLAY Canvas
         {
           const w = cK.clientWidth, h = cK.clientHeight;
-          gK.fillStyle = '#180d36'; gK.fillRect(0, 0, w, h);
+          gK.fillStyle = '#0c1530'; gK.fillRect(0, 0, w, h);
           const off = (t * (65 + kSlice * 220)) % 96;
           for (let x = -96; x < w + 96; x += 96) {
-            gK.fillStyle = '#ff5436'; gK.fillRect(x - off + 6, 16, 84, 62);
-            gK.fillStyle = '#ffb52e'; gK.fillRect(x - off + 14, 26, 42, 10);
+            gK.fillStyle = '#cfa24f'; gK.fillRect(x - off + 6, 16, 84, 62);
+            gK.fillStyle = '#091024'; gK.fillRect(x - off + 14, 26, 46, 10);
           }
           const bars = 24, bw = (w - 32) / bars;
           for (let i = 0; i < bars; i++) {
             const bh = (0.2 + 0.8 * Math.abs(Math.sin(t * 4 + i * 0.5))) * 46;
-            gK.fillStyle = i % 3 ? '#ffb52e' : '#ff5e78';
+            gK.fillStyle = i % 3 ? '#7fe3ff' : '#ffe59e';
             gK.fillRect(16 + i * bw, h - 10 - bh, bw - 3, bh);
           }
         }
@@ -1021,35 +1215,35 @@
         // 2. SmartBin Canvas
         {
           const w = cB.clientWidth, h = cB.clientHeight, gap = w / 4;
-          gB.fillStyle = '#071a18'; gB.fillRect(0, 0, w, h);
+          gB.fillStyle = '#081b22'; gB.fillRect(0, 0, w, h);
           bins.forEach((v, i) => {
             const bx = i * gap + gap * 0.24, bw = gap * 0.52, bh = h * 0.62, y0 = h * 0.78 - bh;
             gB.fillStyle = 'rgba(255,255,255,0.08)'; gB.fillRect(bx, y0, bw, bh);
-            gB.fillStyle = v >= 80 ? '#ff5e78' : v >= 50 ? '#ffc65c' : '#4ce0a0';
+            gB.fillStyle = v >= 80 ? '#ff7364' : v >= 50 ? '#ffe59e' : '#6ee7d8';
             gB.fillRect(bx, h * 0.78 - (bh * v) / 100, bw, (bh * v) / 100);
-            gB.fillStyle = '#fff'; gB.font = '700 11px sans-serif'; gB.textAlign = 'center';
+            gB.fillStyle = '#f6ecd4'; gB.font = '700 11px sans-serif'; gB.textAlign = 'center';
             gB.fillText(`${v}%`, bx + bw / 2, y0 - 5);
           });
           if (moving) truckX = (truckX + dt * (60 + routePulse * 140)) % (w + 80);
-          gB.fillStyle = '#111'; gB.fillRect(0, h * 0.8, w, h * 0.2);
-          gB.fillStyle = '#4ce0a0'; gB.fillRect(truckX - 50, h * 0.8 - 18, 36, 15);
-          gB.fillStyle = '#f6ecd4'; gB.fillRect(truckX - 12, h * 0.8 - 12, 14, 9);
+          gB.fillStyle = '#0a1020'; gB.fillRect(0, h * 0.8, w, h * 0.2);
+          gB.fillStyle = '#6ee7d8'; gB.fillRect(truckX - 50, h * 0.8 - 18, 36, 15);
+          gB.fillStyle = '#ffe59e'; gB.fillRect(truckX - 12, h * 0.8 - 12, 14, 9);
         }
 
         // 3. VeilOps Canvas
         {
-          const w = cV.clientWidth, h = cV.clientHeight, sx = w * 0.54;
+          const w = cV.clientWidth, h = cV.clientHeight, sxLine = w * 0.54;
           gV.fillStyle = '#091228'; gV.fillRect(0, 0, w, h);
-          gV.strokeStyle = veilOn ? '#5ce1ff' : '#ff5e78'; gV.lineWidth = 3;
-          gV.beginPath(); gV.moveTo(sx, 8); gV.lineTo(sx, h - 8); gV.stroke();
+          gV.strokeStyle = veilOn ? '#7fe3ff' : '#ff7364'; gV.lineWidth = 3;
+          gV.beginPath(); gV.moveTo(sxLine, 8); gV.lineTo(sxLine, h - 8); gV.stroke();
           vPkts.forEach((p) => {
             if (moving) p.x = (p.x + dt * 0.28) % 1;
             const px = p.x * w, py = p.y * h;
-            if (veilOn && p.sec && px > sx) {
-              gV.fillStyle = 'rgba(255, 94, 120, 0.35)';
-              gV.fillRect(sx - 4, py - 5, 8, 10);
+            if (veilOn && p.sec && px > sxLine) {
+              gV.fillStyle = 'rgba(255, 115, 100, 0.32)';
+              gV.fillRect(sxLine - 4, py - 5, 8, 10);
             } else {
-              gV.fillStyle = p.sec ? '#ff5e78' : '#5ce1ff';
+              gV.fillStyle = p.sec ? '#ff7364' : '#7fe3ff';
               gV.fillRect(px - 14, py - 5, 28, 10);
             }
           });
@@ -1058,9 +1252,9 @@
         // 4. Apparel Canvas
         {
           const w = cA.clientWidth, h = cA.clientHeight;
-          gA.fillStyle = '#260919'; gA.fillRect(0, 0, w, h);
+          gA.fillStyle = '#180f2e'; gA.fillRect(0, 0, w, h);
           const cx = w * 0.5, cy = h * 0.52;
-          gA.fillStyle = appModel === 'vit' ? '#ffd23f' : appModel === 'res' ? '#5ce1ff' : '#4ce0a0';
+          gA.fillStyle = appModel === 'vit' ? '#ffe59e' : appModel === 'res' ? '#7fe3ff' : '#6ee7d8';
           gA.beginPath();
           gA.moveTo(cx - 28, cy - 48); gA.lineTo(cx - 68, cy - 22); gA.lineTo(cx - 52, cy + 6);
           gA.lineTo(cx - 34, cy - 4); gA.lineTo(cx - 34, cy + 52); gA.lineTo(cx + 34, cy + 52);
@@ -1068,14 +1262,14 @@
           gA.lineTo(cx + 28, cy - 48); gA.closePath(); gA.fill();
           const lx = appMouse.x * w, ly = appMouse.y * h;
           const rg = gA.createRadialGradient(lx, ly, 4, lx, ly, 58);
-          rg.addColorStop(0, 'rgba(255, 50, 70, 0.85)'); rg.addColorStop(0.6, 'rgba(255, 210, 63, 0.35)'); rg.addColorStop(1, 'transparent');
+          rg.addColorStop(0, 'rgba(255, 115, 100, 0.85)'); rg.addColorStop(0.6, 'rgba(255, 229, 158, 0.35)'); rg.addColorStop(1, 'transparent');
           gA.fillStyle = rg; gA.beginPath(); gA.arc(lx, ly, 58, 0, TAU); gA.fill();
         }
 
         // 5. AeroRun Canvas
         {
           const w = cR.clientWidth, h = cR.clientHeight, sc = SCENS[aeroScen];
-          gR.fillStyle = '#261006'; gR.fillRect(0, 0, w, h);
+          gR.fillStyle = '#161128'; gR.fillRect(0, 0, w, h);
           const sp = 180 * sc.sp + aeroBoost * 240;
           for (let i = 0; i < 14; i++) {
             const y = ((i * 19) % 100) / 100 * h, l = 40 + (i % 4) * 35;
@@ -1084,7 +1278,7 @@
           }
           gR.globalAlpha = 1;
           gR.save(); gR.translate(w * 0.5, h * 0.55 + Math.sin(t * 5) * 4); gR.rotate(-0.12);
-          gR.fillStyle = '#fff1d6';
+          gR.fillStyle = '#f6ecd4';
           gR.beginPath(); gR.moveTo(-64, 16); gR.quadraticCurveTo(-70, -40, -52, -44); gR.quadraticCurveTo(-24, -46, -16, -24); gR.quadraticCurveTo(22, -6, 66, 8); gR.lineTo(64, 24); gR.lineTo(-64, 24); gR.closePath(); gR.fill();
           gR.fillStyle = sc.col; gR.fillRect(-64, 22, 130, 8);
           gR.restore();
@@ -1093,16 +1287,16 @@
         // 6. Comet Canvas
         {
           const w = cC.clientWidth, h = cC.clientHeight, cols = 7, rows = 4, cw = w / cols, rh = h / rows;
-          gC.fillStyle = '#072a27'; gC.fillRect(0, 0, w, h);
+          gC.fillStyle = '#092228'; gC.fillRect(0, 0, w, h);
           const cx = (cometSweep - 0.15) * w, cy = (cometSweep - 0.1) * h;
           for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
             const x = (c + 0.5) * cw, y = (r + 0.5) * rh;
             const d = Math.hypot(x - cx, y - cy);
             const lit = d < 95 || (cometTab === 'alt' && (r * cols + c) % 2 === 0);
-            gC.fillStyle = lit ? '#ffcf56' : '#0f5e57';
+            gC.fillStyle = lit ? '#ffe59e' : '#144c54';
             gC.fillRect(x - 12, y - 8, 24, 16);
           }
-          gC.fillStyle = '#fdf5dc'; gC.beginPath(); gC.arc(cx, cy, 12, 0, TAU); gC.fill();
+          drawPrimogem(gC, cx, cy, 12, '#7fe3ff');
         }
 
         requestAnimationFrame(tick);
