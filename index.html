@@ -587,6 +587,16 @@
         </div>
       </section>
 
+      <!-- 3D GENSHIN PARTY SANCTUARY -->
+      <div class="sec-head" id="characters">
+        <h2>Interactive 3D Genshin Party</h2>
+        <p>Drag 360° to inspect each cel-shaded 3D character, switch party members, or trigger Attack, Skill (E), and Burst (Q).</p>
+      </div>
+
+      <section class="panel interactive-zone" style="padding:0;overflow:hidden;border-color:var(--gold);background:radial-gradient(circle at 50% 42%, rgba(28,53,108,0.85), rgba(7,12,30,0.96) 75%);">
+        <div id="genshin3DHost" style="width:100%;height:clamp(380px,52vh,500px);position:relative;"></div>
+      </section>
+
       <!-- INTERACTIVE PROJECT SHOWCASE -->
       <div class="sec-head" id="demos">
         <h2>Play with the 6 flagship builds</h2>
@@ -784,6 +794,23 @@
         </article>
       </section>
 
+      <!-- TALENTS (POKÉBALL ARTIFACTS) & PIKACHU VS CHARIZARD ARENA -->
+      <div class="sec-head" id="arena">
+        <h2>Talents &amp; Contribution Arena</h2>
+        <p>Verified stack mapped as Pokéball Artifacts alongside the live 53-week Pikachu vs Charizard contribution battle.</p>
+      </div>
+
+      <section class="interactive-zone" style="display:grid;gap:18px;">
+        <div class="panel" style="padding:14px;">
+          <img src="https://raw.githubusercontent.com/awesomeizing/awesomeizing/main/assets/talents-pokemon.svg" alt="Pokéball Artifact Loadout showing verified Frontend, Backend, ML, Growth, and Cloud stack" style="width:100%;height:auto;border-radius:10px;display:block;" loading="lazy" />
+        </div>
+        <div class="panel" style="padding:14px;">
+          <a href="https://github.com/awesomeizing" target="_blank" rel="noopener" style="display:block;">
+            <img src="https://raw.githubusercontent.com/awesomeizing/awesomeizing/main/assets/pokemon-battle.svg" alt="Animated Pikachu vs Charizard fighting across Sukesh's real GitHub contribution calendar" style="width:100%;height:auto;border-radius:10px;display:block;" loading="lazy" />
+          </a>
+        </div>
+      </section>
+
       <!-- ABOUT & CREDENTIALS -->
       <section class="end-grid interactive-zone" id="about">
         <div class="panel">
@@ -819,9 +846,14 @@
       </section>
     </main>
 
-    <footer>
-      <span>Every claim links to evidence. Main portfolio: <a href="https://awesomeizing.github.io/sukesh-portfolio/">Six Views</a></span>
-      <span><a href="https://github.com/awesomeizing" target="_blank" rel="noopener">Pikachu vs Charizard Activity Arena on GitHub</a> · <a href="worlds/index.html">Compare all 7 worlds</a></span>
+    <footer style="flex-direction:column;align-items:stretch;gap:16px;">
+      <a class="interactive-zone" href="https://awesomeizing.github.io/sukesh-portfolio/" style="display:block;">
+        <img src="https://raw.githubusercontent.com/awesomeizing/awesomeizing/main/assets/footer.svg" alt="Ad Astra Abyssosque — Thanks for stopping by, Traveler" style="width:100%;height:auto;border-radius:14px;display:block;" loading="lazy" />
+      </a>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span>Every claim links to evidence. Main portfolio: <a href="https://awesomeizing.github.io/sukesh-portfolio/">Six Views</a></span>
+        <span><a href="https://github.com/awesomeizing" target="_blank" rel="noopener">GitHub Battle Profile</a> · <a href="worlds/index.html">Compare all 7 worlds</a></span>
+      </div>
     </footer>
   </div>
 
@@ -909,19 +941,21 @@
 
       /* ---------- 2. 7 Worlds Selector & Make a Wish Feature ---------- */
       const WORLDS = [
-        { title: 'Six Views · Woodblock', short: 'Six Views ★', desc: 'Main portfolio. Painted scroll past Mount Fuji with 14-pass inking and shoji case studies.', img: 'worlds/img/shot-woodblock.jpg', url: 'https://awesomeizing.github.io/sukesh-portfolio/', cta: 'Open Six Views' },
-        { title: 'Island World', short: 'Island 3D', desc: 'Fly a seaplane across six islands and land on any project.', img: 'worlds/img/shot-island.jpg', url: 'worlds/island.html', cta: 'Launch Island' },
-        { title: 'The Sukesh Arc', short: 'Anime', desc: 'Six anime characters present one build each with eye-flare cut-ins.', img: 'worlds/img/shot-anime.jpg', url: 'worlds/anime.html', cta: 'Launch Anime' },
-        { title: 'Manga Volume One', short: 'Manga', desc: 'Slanted comic panels in black ink, red, and halftone dots.', img: 'worlds/img/shot-manga.jpg', url: 'worlds/manga.html', cta: 'Launch Manga' },
-        { title: 'Night Train', short: 'Train', desc: 'Scroll from sunset to sunrise past six station landmarks.', img: 'worlds/img/shot-train.jpg', url: 'worlds/train.html', cta: 'Launch Train' },
-        { title: 'Sukesh Records', short: 'Records', desc: 'Pick a vinyl sleeve from the crate and drag the record to scratch.', img: 'worlds/img/shot-records.jpg', url: 'worlds/records.html', cta: 'Launch Records' },
-        { title: 'Sukesh Town', short: 'Pixel Game', desc: 'Playable 2D platformer: walk, jump, grab coins, and enter buildings.', img: 'worlds/img/shot-pixel.jpg', url: 'worlds/pixel.html', cta: 'Launch Pixel' },
+        { title: 'Six Views · Woodblock', short: 'Six Views ★', hero: 'kazuha', desc: 'Main portfolio. Painted scroll past Mount Fuji with 14-pass inking and shoji case studies.', img: 'worlds/img/shot-woodblock.jpg', url: 'https://awesomeizing.github.io/sukesh-portfolio/', cta: 'Open Six Views' },
+        { title: 'Island World', short: 'Island 3D', hero: 'traveler', desc: 'Fly a seaplane across six islands and land on any project.', img: 'worlds/img/shot-island.jpg', url: 'worlds/island.html', cta: 'Launch Island' },
+        { title: 'The Sukesh Arc', short: 'Anime', hero: 'raiden', desc: 'Six anime characters present one build each with eye-flare cut-ins.', img: 'worlds/img/shot-anime.jpg', url: 'worlds/anime.html', cta: 'Launch Anime' },
+        { title: 'Manga Volume One', short: 'Manga', hero: 'kazuha', desc: 'Slanted comic panels in black ink, red, and halftone dots.', img: 'worlds/img/shot-manga.jpg', url: 'worlds/manga.html', cta: 'Launch Manga' },
+        { title: 'Night Train', short: 'Train', hero: 'zhongli', desc: 'Scroll from sunset to sunrise past six station landmarks.', img: 'worlds/img/shot-train.jpg', url: 'worlds/train.html', cta: 'Launch Train' },
+        { title: 'Sukesh Records', short: 'Records', hero: 'furina', desc: 'Pick a vinyl sleeve from the crate and drag the record to scratch.', img: 'worlds/img/shot-records.jpg', url: 'worlds/records.html', cta: 'Launch Records' },
+        { title: 'Sukesh Town', short: 'Pixel Game', hero: 'traveler', desc: 'Playable 2D platformer: walk, jump, grab coins, and enter buildings.', img: 'worlds/img/shot-pixel.jpg', url: 'worlds/pixel.html', cta: 'Launch Pixel' },
       ];
+      let genshinStage = null;
       const wImg = document.getElementById('wImg'), wTitle = document.getElementById('wTitle'), wDesc = document.getElementById('wDesc'), wBtn = document.getElementById('wBtn'), wTabs = document.getElementById('wTabs');
       const selectWorld = (i) => {
         const w = WORLDS[i];
         wImg.src = w.img; wTitle.textContent = w.title; wDesc.textContent = w.desc; wBtn.href = w.url; wBtn.textContent = w.cta;
         [...wTabs.children].forEach((b, k) => b.classList.toggle('active', k === i));
+        if (genshinStage) genshinStage.setHero(w.hero);
         playTone(460 + i * 40, 620 + i * 40, 0.08);
       };
       WORLDS.forEach((w, i) => {
@@ -933,14 +967,25 @@
       });
       selectWorld(0);
 
+      import('./assets/genshin-party.js').then((mod) => {
+        const host = document.getElementById('genshin3DHost');
+        if (host) {
+          genshinStage = mod.mountGenshinStage(host, {
+            hero: 'kazuha',
+            onAction: (mode) => {
+              if (mode === 'burst') playWishChime();
+              else playTone(mode === 'skill' ? 580 : 420, 740, 0.12);
+            },
+          });
+        }
+      }).catch(() => {});
+
       const WISH_POOL = [
-        { label: 'KLAY (Local AI Video Studio)', action: () => document.getElementById('proj-klay').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
-        { label: 'Six Views (Main Portfolio)', action: () => selectWorld(0) },
-        { label: 'SmartBin+ (ESP32 Fleet & Route)', action: () => document.getElementById('proj-smartbin').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
-        { label: 'VeilOps (Zero-Trust Scrubber)', action: () => document.getElementById('proj-veilops').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
-        { label: 'Apparel Classification (ViT-B/16)', action: () => document.getElementById('proj-apparel').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
-        { label: 'Island 3D (Interactive World)', action: () => selectWorld(1) },
-        { label: 'Sukesh Town (Pixel RPG)', action: () => selectWorld(6) },
+        { label: 'Raiden Shogun ★5 × KLAY', hero: 'raiden', action: () => document.getElementById('proj-klay').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
+        { label: 'Kaedehara Kazuha ★5 × Six Views', hero: 'kazuha', action: () => selectWorld(0) },
+        { label: 'Zhongli ★5 × SmartBin+ & VeilOps', hero: 'zhongli', action: () => document.getElementById('proj-smartbin').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
+        { label: 'Furina ★5 × Apparel ML & Records', hero: 'furina', action: () => document.getElementById('proj-apparel').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
+        { label: 'Traveler ★5 × Island 3D World', hero: 'traveler', action: () => selectWorld(1) },
       ];
       let wishCursor = 0;
       const wishResult = document.getElementById('wishResult');
@@ -950,6 +995,10 @@
         spawnWishMeteor(W * 0.72, H * 0.34);
         playWishChime();
         wishResult.innerHTML = `★★★★★ <b>Summoned:</b> ${pick.label}`;
+        if (genshinStage) {
+          genshinStage.setHero(pick.hero);
+          genshinStage.triggerMove('burst');
+        }
         pick.action();
       };
 

@@ -765,4 +765,6 @@ loop((t, dt) => {
 
 /* ---------- case studies: the record fills the screen, and the story is its track list ---------- */
 window.CASE = { back: 'Back to the shop', art: (p) => `<div class="cv">${vinyl(p)}</div><div class="cc">${cover(p)}</div>`, head: (h, n) => `<i>${n < 6 ? 'A' + n : 'B' + (n - 5)}</i>${h}`, open: (el, p, i) => { pick(i, true); const a = ART[p.id]; el.style.setProperty('--cbg', a[0]); el.style.setProperty('--cink', a[1]); el.style.setProperty('--c', a[0]); el.style.setProperty('--i', a[1]); el.style.setProperty('--l', a[2]); noise(.3, .3, 1200); } };
-</script></body></html>
+</script>
+<script type="module" data-genshin-companion>import('../assets/genshin-party.js').then((m)=>m.mountCompanionDock({hero:'furina'})).catch(()=>{});</script>
+</body></html>

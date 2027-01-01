@@ -850,4 +850,6 @@ window.CASE = { back: 'Back to the scroll', art: (p, i) => `<svg class="big" vie
 { const g = $('.grain'), c = g.getContext('2d'); g.width = innerWidth; g.height = innerHeight; for (let i = 0; i < innerWidth * innerHeight / 260; i++) { c.strokeStyle = `rgba(${q() > .5 ? '255,250,235' : '70,50,30'},${q() * .16})`; c.beginPath(); const X = q() * g.width, Y = q() * g.height; c.moveTo(X, Y); c.lineTo(X + q() * 26 - 6, Y + q() * 5 - 2); c.stroke(); } }
 // Keyboard focus moves the scroll to the print that holds it.
 tr.addEventListener('focusin', (e) => { pin.scrollLeft = 0; const v = e.target.closest('.view'); if (v && e.target.matches(':focus-visible')) go(+v.dataset.i); });
-</script></body></html>
+</script>
+<script type="module" data-genshin-companion>import('../assets/genshin-party.js').then((m)=>m.mountCompanionDock({hero:'kazuha'})).catch(()=>{});</script>
+</body></html>

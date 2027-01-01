@@ -4337,7 +4337,9 @@
   addEventListener('message', (e) => { if (frame && e.source === frame.contentWindow && typeof e.data?.go === 'string') go(e.data.go); });
   addEventListener('popstate', route);
   if (location.hash.startsWith('#case-')) route();
-})()</script></body></html><script type="module">(function() {
+})()</script>
+<script type="module" data-genshin-companion>import('../assets/genshin-party.js').then((m)=>m.mountCompanionDock({hero:'traveler'})).catch(()=>{});</script>
+</body></html><script type="module">(function() {
 	// \0rolldown/runtime.js
 	var __defProp = Object.defineProperty;
 	var __esmMin = (fn, res, err) => () => {

@@ -1062,4 +1062,6 @@ const sfx = $$('.sfx');
 loop((t) => { clock = t; const f = Math.floor(t * 12); sfx.forEach((s) => { if (beat > .02) s.style.scale = 1 + beat * .14; }); if (f === frame) return; const cold = frame < 0; frame = f; list.forEach((c) => { if ((!c.vis && !cold) ||(caseEl && !caseEl.contains(c))) return; const n = c.dataset.s, [w, h] = SIZE[n] ?? (/2$/.test(n) ? [500, 400] : [1000, 640]); SC[n](ink(c, w, h, f), t, t - (c.u0 ?? 0)); }); });
 // Paused pages still need their pictures, and so does a resized one.
 const again = () => { frame = -1; }; addEventListener('resize', again); addEventListener('scroll', () => { if (!moving) again(); }, { passive: true }); document.fonts?.ready.then(again);
-</script></body></html>
+</script>
+<script type="module" data-genshin-companion>import('../assets/genshin-party.js').then((m)=>m.mountCompanionDock({hero:'kazuha'})).catch(()=>{});</script>
+</body></html>

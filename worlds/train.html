@@ -830,4 +830,6 @@ loop((t, dt) => {
   if (near !== cur) { cur = near; T.forEach((e, n) => e.classList.toggle('on', n === cur)); if (near >= 0) { came = t; [880, 1109, 1319, 1109].forEach((f, n) => tone(f, f, .5, .13, 'sine', n * .17)); } }
   say(raw < .05 ? 'Scroll to ride. Tap the sky, or the cat.' : fg > .4 && near < 0 ? 'The window is foggy. Wipe it.' : '');
 });
-</script></body></html>
+</script>
+<script type="module" data-genshin-companion>import('../assets/genshin-party.js').then((m)=>m.mountCompanionDock({hero:'zhongli'})).catch(()=>{});</script>
+</body></html>

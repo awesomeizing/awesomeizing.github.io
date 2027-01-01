@@ -1045,4 +1045,6 @@ loop((t, dt) => {
   if (power > .02 && cur >= 0) { x.globalAlpha = power; focus(W * .5, H * .5, H * .34, '#fff', 60, t, 9); x.globalAlpha = 1; }
   $$('.kj')[Math.max(0, cur)].style.scale = 1 + beat * .07;
 });
-</script></body></html>
+</script>
+<script type="module" data-genshin-companion>import('../assets/genshin-party.js').then((m)=>m.mountCompanionDock({hero:'raiden'})).catch(()=>{});</script>
+</body></html>
