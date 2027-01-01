@@ -1,1173 +1,939 @@
 <!doctype html>
-<html lang="en" data-theme="studio">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sukesh — Six Views &amp; Portfolio Worlds</title>
-  <meta name="description" content="Sukesh is a computer science student in Bengaluru who builds desktop, backend and full-stack systems and plans how they reach people. Main portfolio: Six Views." />
+  <title>Sukesh — Interactive Reel &amp; Six Views</title>
+  <meta name="description" content="Sukesh — software and the case for it. Play through six interactive project scenes, then open Six Views (main portfolio) or any of the seven worlds." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Sukesh — Six Views &amp; Portfolio Worlds" />
-  <meta property="og:description" content="Main portfolio: Six Views (Japanese woodblock scroll), plus six other interactive worlds with the same six flagship projects." />
+  <meta property="og:title" content="Sukesh — Interactive Reel &amp; Six Views" />
+  <meta property="og:description" content="Full-screen interactive cinema reel of Sukesh's six flagship builds and seven playable portfolio worlds." />
   <meta property="og:url" content="https://awesomeizing.github.io/" />
-  <meta name="theme-color" content="#161513" />
+  <meta name="theme-color" content="#0d0b14" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efe3c8'/%3E%3Ccircle cx='19' cy='11' r='5' fill='%23bf3b26'/%3E%3Cpath d='M2 23c5-7 9-9 13-5 3 3 2 7-2 7h17v7H2Z' fill='%231b3d63'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Shippori+Mincho+B1:wght@500;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Shippori+Mincho+B1:wght@600;800&display=swap" />
   <style>
     :root {
-      --bg: #161513;
-      --paper: #f4eee1;
-      --paper-2: #e9e0cc;
-      --ink: #f4eee1;
-      --ink-dark: #191815;
-      --muted: rgba(244, 238, 225, 0.72);
-      --muted-dark: rgba(25, 24, 21, 0.72);
-      --rule: rgba(244, 238, 225, 0.18);
-      --rule-dark: rgba(25, 24, 21, 0.22);
-      --accent: #d9412b;
-      --accent-2: #e4b64c;
-      --btn-bg: #f4eee1;
-      --btn-ink: #161513;
+      --ink: #f7f1e3;
+      --bg: #0c0a12;
+      --accent: #ff4b36;
+      --gold: #ffcf56;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    html[data-theme="washi"] {
-      --bg: #efe3c8;
-      --paper: #f8f1e0;
-      --paper-2: #e6d7b7;
-      --ink: #1c2230;
-      --ink-dark: #1c2230;
-      --muted: rgba(28, 34, 48, 0.74);
-      --muted-dark: rgba(28, 34, 48, 0.74);
-      --rule: rgba(28, 34, 48, 0.22);
-      --rule-dark: rgba(28, 34, 48, 0.22);
-      --accent: #bf3b26;
-      --accent-2: #1b3d63;
-      --btn-bg: #1b3d63;
-      --btn-ink: #f8f1e0;
-    }
-
-    html[data-theme="vinyl"] {
-      --bg: #191d36;
-      --paper: #f7f1e1;
-      --paper-2: #ede2c7;
-      --ink: #f7f1e1;
-      --ink-dark: #191d36;
-      --muted: rgba(247, 241, 225, 0.75);
-      --muted-dark: rgba(25, 29, 54, 0.74);
-      --rule: rgba(247, 241, 225, 0.2);
-      --rule-dark: rgba(25, 29, 54, 0.22);
-      --accent: #ffb52e;
-      --accent-2: #ff5436;
-      --btn-bg: #ffb52e;
-      --btn-ink: #191d36;
-    }
-
-    html[data-theme="manga"] {
-      --bg: #f4f1ea;
-      --paper: #ffffff;
-      --paper-2: #ebe6da;
-      --ink: #111111;
-      --ink-dark: #111111;
-      --muted: rgba(17, 17, 17, 0.7);
-      --muted-dark: rgba(17, 17, 17, 0.7);
-      --rule: rgba(17, 17, 17, 0.24);
-      --rule-dark: rgba(17, 17, 17, 0.24);
-      --accent: #e4002b;
-      --accent-2: #111111;
-      --btn-bg: #111111;
-      --btn-ink: #ffffff;
-    }
-
     * { box-sizing: border-box; margin: 0; }
-    html { scroll-behavior: smooth; overflow-x: clip; }
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+      background: var(--bg);
+      overflow-x: clip;
+    }
     body {
       background: var(--bg);
       color: var(--ink);
       font-family: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
-      font-weight: 500;
-      font-size: 17px;
-      line-height: 1.5;
-      min-height: 100svh;
       overflow-x: clip;
-      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+      -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
     button { font: inherit; color: inherit; cursor: pointer; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    img, svg { display: block; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-    .wrap {
-      width: min(1320px, 92vw);
-      margin: 0 auto;
-      padding: 24px 0 88px;
+    /* Fixed full-bleed movie stage */
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      cursor: crosshair;
     }
 
-    /* Top bar: simple, grounded */
-    .topbar {
+    main {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Full-screen chapters */
+    .chap {
+      height: 100vh;
+      height: 100svh;
+      min-height: 580px;
+      scroll-snap-align: start;
+      position: relative;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 18px;
-      border-bottom: 2px solid var(--rule);
-      margin-bottom: clamp(28px, 4vw, 52px);
+      align-items: flex-end;
+      padding: clamp(24px, 5vw, 64px);
+      padding-bottom: clamp(86px, 11vh, 116px);
     }
-    .brand {
-      display: inline-flex;
+
+    .hud {
+      pointer-events: auto;
+      max-width: min(580px, 92vw);
+      transition: transform 0.65s var(--ease), opacity 0.45s;
+      transform: translateY(22px);
+      opacity: 0;
+    }
+    .chap.on .hud {
+      transform: none;
+      opacity: 1;
+    }
+
+    .chap.hero-chap {
       align-items: center;
-      gap: 11px;
-      text-decoration: none;
+      justify-content: flex-start;
+      padding-bottom: clamp(64px, 10vh, 96px);
+    }
+    .hero-chap .hud { max-width: min(760px, 92vw); }
+
+    h1 {
       font-weight: 800;
-      font-size: 20px;
-      letter-spacing: -0.03em;
+      font-size: clamp(58px, 10.5vw, 152px);
+      line-height: 0.86;
+      letter-spacing: -0.05em;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
     }
-    .hanko {
-      width: 32px;
-      height: 32px;
-      display: grid;
-      place-items: center;
-      background: var(--accent);
-      color: #fff;
+    .hero-sub {
+      margin-top: 16px;
       font-family: "Shippori Mincho B1", serif;
+      font-size: clamp(19px, 2vw, 26px);
+      line-height: 1.35;
+      color: rgba(247, 241, 227, 0.9);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+      max-width: 28ch;
+    }
+
+    .hud h2 {
       font-weight: 800;
-      font-size: 18px;
-      border-radius: 4px;
-      transition: transform 0.2s var(--ease);
-    }
-    .brand:hover .hanko { transform: rotate(-6deg); }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .nav a {
-      text-decoration: none;
-      border-bottom: 2px solid transparent;
-      padding: 4px 0;
-      transition: border-color 0.2s;
-    }
-    .nav a:hover { border-color: var(--accent); }
-
-    .tools {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .tool-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 40px;
-      padding: 0 14px;
-      background: none;
-      border: 2px solid var(--rule);
-      font-size: 13.5px;
-      font-weight: 700;
-      transition: border-color 0.2s, transform 0.16s var(--ease);
-    }
-    .tool-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
-    .swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 2px;
-      background: var(--accent);
-      border: 1.5px solid var(--ink);
-    }
-
-    /* Hero: Main Portfolio (Six Views) front and center */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
-      gap: clamp(28px, 4vw, 56px);
-      align-items: center;
-      margin-bottom: clamp(56px, 8vw, 96px);
-    }
-    .hero-copy h1 {
-      font-weight: 800;
-      font-size: clamp(40px, 5.2vw, 76px);
-      line-height: 0.94;
+      font-size: clamp(42px, 6.4vw, 92px);
+      line-height: 0.92;
       letter-spacing: -0.04em;
-      max-width: 11ch;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.65);
     }
-    .hero-copy .intro {
-      margin-top: 20px;
-      font-family: "Shippori Mincho B1", serif;
-      font-size: clamp(18px, 1.5vw, 21px);
-      line-height: 1.55;
-      color: var(--muted);
-      max-width: 38ch;
+    .metric {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 13px;
+      background: rgba(12, 10, 18, 0.76);
+      border: 2px solid var(--c, var(--gold));
+      color: var(--c, var(--gold));
+      font-weight: 800;
+      font-size: clamp(14px, 1.3vw, 18px);
+      letter-spacing: -0.01em;
     }
-    .hero-actions {
+    .hint {
+      margin-top: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: rgba(247, 241, 227, 0.82);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 26px;
+      margin-top: 18px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       min-height: 46px;
       padding: 0 20px;
-      text-decoration: none;
+      background: var(--c, var(--accent));
+      color: #0c0a12;
       font-weight: 800;
       font-size: 15px;
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      border: 2px solid var(--btn-bg);
-      transition: transform 0.18s var(--ease), background-color 0.2s, color 0.2s, border-color 0.2s;
-    }
-    .btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      transform: translateY(-2px);
-    }
-    .btn.alt {
-      background: none;
-      color: var(--ink);
-      border: 2px solid var(--rule);
-    }
-    .btn.alt:hover {
-      border-color: var(--ink);
-      background: var(--ink);
-      color: var(--bg);
-    }
-
-    /* Framed Six Views Interactive Print */
-    .main-frame {
-      display: block;
       text-decoration: none;
-      background: var(--paper);
-      color: var(--ink-dark);
-      padding: 16px;
-      border: 2px solid var(--ink-dark);
-      box-shadow: 10px 12px 0 var(--accent);
-      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+      border: 2px solid transparent;
+      transition: transform 0.16s var(--ease), background-color 0.2s, color 0.2s;
     }
-    .main-frame:hover {
-      transform: translate(-3px, -4px);
-      box-shadow: 14px 16px 0 var(--accent);
+    .btn:hover { transform: translateY(-2px); background: #fff; color: #0c0a12; }
+    .btn.alt {
+      background: rgba(12, 10, 18, 0.72);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.42);
     }
-    .frame-screen {
-      position: relative;
+    .btn.alt:hover { background: #fff; color: #0c0a12; border-color: #fff; }
+
+    /* Interactive 7-World Cartridge Stage */
+    .worlds-chap {
+      align-items: stretch;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(20px, 4vw, 52px);
+      padding-bottom: clamp(84px, 11vh, 108px);
       overflow: hidden;
-      border: 2px solid var(--ink-dark);
-      aspect-ratio: 16 / 10;
-      background: #efe3c8;
     }
-    .frame-screen img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s var(--ease), filter 0.5s;
-    }
-    .main-frame:hover .frame-screen img {
-      transform: scale(1.03);
-    }
-    .frame-wash {
+    .world-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(38, 56, 111, 0.42), rgba(74, 95, 149, 0.32));
-      mix-blend-mode: multiply;
-      opacity: 0;
-      transition: opacity 0.45s;
-      pointer-events: none;
+      z-index: -1;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 0.4s ease, transform 0.7s var(--ease);
+      filter: brightness(0.45) saturate(1.1);
     }
-    .main-frame:hover .frame-wash { opacity: 0.75; }
-    .frame-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding-top: 12px;
-      font-size: 14.5px;
-    }
-    .frame-caption strong {
-      font-family: "Shippori Mincho B1", serif;
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .frame-caption span {
-      color: var(--accent);
-      font-weight: 800;
-    }
-
-    /* Section Heads */
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-top: 26px;
-      border-top: 2px solid var(--rule);
-      margin-bottom: 24px;
-    }
-    .sec-head h2 {
-      font-weight: 800;
-      font-size: clamp(28px, 3.6vw, 48px);
-      line-height: 1.02;
-      letter-spacing: -0.035em;
-    }
-    .sec-head p {
-      color: var(--muted);
-      max-width: 44ch;
-      font-size: 15.5px;
-    }
-
-    /* Interactive 7 Worlds Stage + Strip */
-    .worlds-stage {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 24px;
-      margin-bottom: 18px;
-      background: var(--paper);
-      color: var(--ink-dark);
-      border: 2px solid var(--ink-dark);
-      padding: 18px;
-      box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.28);
-    }
-    .stage-shot {
-      position: relative;
-      border: 2px solid var(--ink-dark);
-      overflow: hidden;
-      aspect-ratio: 16 / 10;
-      background: #141311;
-    }
-    .stage-shot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.55s var(--ease);
-    }
-    .stage-shot:hover img { transform: scale(1.03); }
-    .stage-info {
+    .worlds-hud {
+      pointer-events: auto;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 6px 4px;
+      gap: 18px;
+      width: 100%;
     }
-    .stage-tag {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-    .stage-info h3 {
-      font-weight: 800;
-      font-size: clamp(26px, 2.8vw, 38px);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin-top: 4px;
-    }
-    .stage-info p {
-      font-family: "Shippori Mincho B1", serif;
-      font-size: 17px;
-      line-height: 1.5;
-      color: var(--muted-dark);
-    }
-    .stage-actions {
+    .worlds-top {
       display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 18px;
     }
-    .stage-actions .btn {
-      background: var(--ink-dark);
-      color: var(--paper);
-      border-color: var(--ink-dark);
+    .worlds-top h2 {
+      font-weight: 800;
+      font-size: clamp(38px, 6vw, 84px);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
     }
-    .stage-actions .btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .stage-actions .btn.alt {
-      background: none;
-      color: var(--ink-dark);
-      border-color: var(--ink-dark);
+    .worlds-top p {
+      font-family: "Shippori Mincho B1", serif;
+      font-size: 18px;
+      max-width: 34ch;
+      color: rgba(247, 241, 227, 0.9);
+      margin-top: 8px;
     }
 
-    .world-rail {
+    .cartridges {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 10px;
-      margin-bottom: clamp(56px, 8vw, 96px);
     }
-    .rail-item {
+    .cart {
+      background: rgba(12, 10, 18, 0.8);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      padding: 6px;
       text-align: left;
-      background: none;
-      border: 2px solid var(--rule);
-      padding: 8px;
-      transition: transform 0.2s var(--ease), border-color 0.2s, background-color 0.2s;
+      transition: transform 0.22s var(--ease), border-color 0.2s, background-color 0.2s;
     }
-    .rail-item:hover { transform: translateY(-3px); border-color: var(--ink); }
-    .rail-item.active {
-      background: var(--paper);
-      color: var(--ink-dark);
-      border-color: var(--paper);
-      box-shadow: 4px 5px 0 var(--accent);
+    .cart:hover { transform: translateY(-6px); border-color: #fff; }
+    .cart.active {
+      transform: translateY(-10px);
+      border-color: var(--gold);
+      background: #fff;
+      color: #0c0a12;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
     }
-    .rail-item img {
+    .cart img {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
-      margin-bottom: 8px;
-      border: 1px solid rgba(0, 0, 0, 0.2);
-    }
-    .rail-item span {
       display: block;
-      font-size: 13.5px;
+      margin-bottom: 6px;
+    }
+    .cart span {
+      display: block;
+      font-size: 13px;
       font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
-    /* Filter row */
-    .filter-row {
+    /* Closing Credits Strip */
+    .credits {
+      pointer-events: auto;
+      position: relative;
+      z-index: 2;
+      background: #0c0a12;
+      border-top: 2px solid rgba(255, 255, 255, 0.16);
+      padding: 42px clamp(20px, 5vw, 64px) 104px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      min-height: 38px;
-      padding: 0 15px;
-      background: none;
-      border: 2px solid var(--rule);
-      font-size: 13.5px;
-      font-weight: 700;
-      transition: background-color 0.18s, color 0.18s, border-color 0.18s;
-    }
-    .pill:hover, .pill.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-    .count { font-size: 14px; color: var(--muted); font-weight: 700; }
-
-    /* Flagship Folio Rows (Custom artwork + honest writing) */
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      margin-bottom: 42px;
-    }
-    .proj {
-      display: grid;
-      grid-template-columns: 180px 1fr;
       gap: 20px;
-      background: var(--paper);
-      color: var(--ink-dark);
-      border: 2px solid var(--ink-dark);
-      padding: 18px;
-      transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease);
-    }
-    .proj:hover {
-      transform: translate(-2px, -3px);
-      box-shadow: 7px 8px 0 var(--accent);
-    }
-    .proj.hidden { display: none; }
-    .proj-art {
-      border: 2px solid var(--ink-dark);
-      overflow: hidden;
-      align-self: start;
-      aspect-ratio: 1 / 1;
-      background: #141311;
-    }
-    .proj-art svg {
-      width: 100%;
-      height: 100%;
-      transition: transform 0.45s var(--ease);
-    }
-    .proj:hover .proj-art svg { transform: scale(1.04); }
-
-    /* Subtle hover/ambient motion inside project artwork */
-    @keyframes riseBar { 0%, 100% { transform: scaleY(0.92); } 50% { transform: scaleY(1.06); } }
-    @keyframes pulseRing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-    @keyframes glide { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
-    .proj:hover .anim-bar { animation: riseBar 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
-    .proj:hover .anim-ring { animation: pulseRing 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .proj:hover .anim-glide { animation: glide 1.8s ease-in-out infinite; }
-
-    .proj-body {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .proj-body h3 {
-      font-weight: 800;
-      font-size: 26px;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-    }
-    .proj-flow {
-      color: var(--accent);
-      font-weight: 800;
       font-size: 14.5px;
-      margin-top: 3px;
     }
-    .proj-body p {
-      font-family: "Shippori Mincho B1", serif;
-      font-size: 15.5px;
-      line-height: 1.48;
-      color: var(--muted-dark);
-    }
-    .proj-stat {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1.5px solid var(--rule-dark);
-    }
-    .proj-stat b {
-      font-weight: 800;
-      font-size: 28px;
-      line-height: 1;
-      color: var(--ink-dark);
-    }
-    .proj-stat span { font-size: 13.5px; color: var(--muted-dark); font-weight: 700; }
-    .proj-note { font-size: 12px; color: var(--muted-dark); line-height: 1.35; }
-    .proj-links {
+    .credits-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
+      gap: 16px;
+      font-weight: 800;
     }
-    .proj-links a {
+    .credits-links a {
+      text-decoration: none;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 2px;
+    }
+    .credits-links a:hover { color: var(--gold); }
+
+    /* Bottom Floating Dock (matches Sukesh's .demo bar) */
+    .dock {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .dock-group {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      background: rgba(15, 13, 22, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .dock-group > * {
+      min-height: 42px;
+      padding: 0 12px;
+      background: none;
+      border: 0;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      min-height: 36px;
-      padding: 0 13px;
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 800;
-      background: var(--ink-dark);
-      color: var(--paper);
-      border: 1.5px solid var(--ink-dark);
-      transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+      gap: 6px;
     }
-    .proj-links a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .proj-links a.alt {
-      background: none;
-      color: var(--ink-dark);
-    }
-    .proj-links a.alt:hover {
-      background: var(--ink-dark);
-      color: var(--paper);
-    }
+    .dock-group > *:hover { background: rgba(255, 255, 255, 0.12); }
+    .dock-group button.on { background: var(--gold); color: #0c0a12; }
 
-    /* Archive index */
-    .archive {
-      border-top: 2px solid var(--rule);
-      padding-top: 20px;
-      margin-bottom: clamp(56px, 8vw, 90px);
+    /* Flash overlay on interactive click */
+    .flash {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
     }
-    .archive h3 {
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-    .archive-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .archive-item {
-      padding: 16px;
-      border: 2px solid var(--rule);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      transition: border-color 0.2s;
-    }
-    .archive-item:hover { border-color: var(--ink); }
-    .archive-item b { font-size: 18px; font-weight: 800; }
-    .archive-item p { font-size: 14.5px; color: var(--muted); }
-    .archive-item .links { display: flex; gap: 12px; font-size: 14px; font-weight: 800; }
-    .archive-item .links a { text-decoration: none; border-bottom: 2px solid var(--accent); }
+    .flash.go { animation: fl 0.35s ease-out; }
+    @keyframes fl { 0% { opacity: 0.45; } 100% { opacity: 0; } }
 
-    /* End: About / Skills / Contact matching Six Views */
-    .end {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr 0.9fr;
-      gap: clamp(28px, 4vw, 54px);
-      padding-top: 32px;
-      border-top: 2px solid var(--rule);
+    .shake { animation: shk 0.32s linear; }
+    @keyframes shk {
+      0%, 100% { transform: none; }
+      20% { transform: translate(-8px, 5px); }
+      50% { transform: translate(6px, -5px); }
+      80% { transform: translate(-4px, 2px); }
     }
-    .end h2 {
-      font-weight: 800;
-      font-size: 32px;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
-    }
-    .end .big {
-      font-family: "Shippori Mincho B1", serif;
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.45;
-      margin-bottom: 12px;
-    }
-    .end p { color: var(--muted); }
-    .end dt { font-weight: 800; color: var(--ink); }
-    .end dd { color: var(--muted); margin: 2px 0 14px; font-size: 15px; }
-
-    footer {
-      margin-top: 56px;
-      padding-top: 20px;
-      border-top: 2px solid var(--rule);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    footer a { text-decoration: none; border-bottom: 2px solid var(--accent); color: var(--ink); font-weight: 700; }
 
     html.still *, html.still *::before, html.still *::after {
       animation: none !important;
       transition: none !important;
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-    }
 
-    @media (max-width: 1020px) {
-      .hero, .worlds-stage, .projects, .end { grid-template-columns: 1fr; }
-      .world-rail { grid-template-columns: repeat(4, 1fr); }
-      .archive-list { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .cartridges { grid-template-columns: repeat(4, 1fr); }
+      .dock { flex-direction: column; align-items: stretch; }
     }
-    @media (max-width: 640px) {
-      .nav { display: none; }
-      .world-rail { grid-template-columns: repeat(2, 1fr); }
-      .proj { grid-template-columns: 1fr; }
-      .proj-art { max-width: 180px; }
+    @media (max-width: 560px) {
+      .cartridges { grid-template-columns: repeat(2, 1fr); }
+      .chap { padding-bottom: 118px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="#top">
-        <span class="hanko" lang="ja">六</span>
-        <span>Sukesh</span>
-      </a>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="flash" id="flash" aria-hidden="true"></div>
 
-      <nav class="nav" aria-label="Primary">
-        <a href="https://awesomeizing.github.io/sukesh-portfolio/">Six Views</a>
-        <a href="#worlds">Seven worlds</a>
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-      </nav>
-
-      <div class="tools">
-        <button class="tool-btn" id="themeBtn" type="button" title="Switch palette (T)">
-          <span class="swatch"></span>
-          <span id="themeName">Studio Charcoal</span>
-        </button>
-        <button class="tool-btn" id="motionBtn" type="button">Pause motion</button>
-      </div>
-    </header>
-
-    <main id="top">
-      <section class="hero">
-        <div class="hero-copy">
-          <h1>Six views of Sukesh’s work</h1>
-          <p class="intro">
-            I’m Sukesh, a computer science student in Bengaluru. I build desktop, backend and full-stack systems, and I plan how they reach people. Six Views is my main portfolio; six other interactive editions carry the same projects.
-          </p>
-          <div class="hero-actions">
-            <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/">Open Six Views (Main)</a>
-            <a class="btn alt" href="#worlds">Browse all 7 worlds</a>
-            <a class="btn alt" href="https://github.com/awesomeizing" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn alt" href="https://www.linkedin.com/in/sukesh-%C3%B8-919b52320/" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
+  <main id="reel">
+    <!-- 0: Title Sequence -->
+    <section class="chap hero-chap on" data-scene="0">
+      <div class="hud">
+        <h1>SUKESH</h1>
+        <p class="hero-sub">Six Views is my main portfolio. Scroll, press arrows, or click the sky to play the reel.</p>
+        <div class="actions">
+          <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/" style="--c:#ffcf56">Open Six Views (Main)</a>
+          <button class="btn alt" id="startReel" type="button">Start the movie ↓</button>
+          <a class="btn alt" href="#worlds">7 Worlds</a>
         </div>
-
-        <a class="main-frame" href="https://awesomeizing.github.io/sukesh-portfolio/" aria-label="Open main portfolio: Six Views">
-          <div class="frame-screen">
-            <img src="worlds/img/shot-woodblock.jpg" alt="Six Views — Japanese woodblock horizontal scroll portfolio" />
-            <div class="frame-wash" aria-hidden="true"></div>
-          </div>
-          <div class="frame-caption">
-            <strong>Six Views · Japanese Woodblock</strong>
-            <span>Main portfolio</span>
-          </div>
-        </a>
-      </section>
-
-      <div class="sec-head" id="worlds">
-        <h2>Seven worlds, same six builds</h2>
-        <p>Click any plate below to preview it, then open the full interactive page. Each world has its own motion, sound and case-study reader.</p>
       </div>
+    </section>
 
-      <section class="worlds-stage" aria-live="polite">
-        <div class="stage-shot">
-          <img id="stageImg" src="worlds/img/shot-woodblock.jpg" alt="" />
+    <!-- 1: KLAY -->
+    <section class="chap" data-scene="1" id="klay" style="--c:#ffb52e">
+      <div class="hud">
+        <h2>KLAY</h2>
+        <span class="metric">10 stages · 1 review gate</span>
+        <p class="hint">Click anywhere on screen to slice a gameplay clip.</p>
+        <div class="actions">
+          <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/klay/">Case study</a>
+          <a class="btn alt" href="https://klay-beta.pages.dev" target="_blank" rel="noopener">Live beta</a>
         </div>
-        <div class="stage-info">
+      </div>
+    </section>
+
+    <!-- 2: SmartBin+ -->
+    <section class="chap" data-scene="2" id="smartbin" style="--c:#4ce0a0">
+      <div class="hud">
+        <h2>SmartBin+</h2>
+        <span class="metric">4 bins on 1 ESP32</span>
+        <p class="hint">Click anywhere to ping ultrasonic sonar and dispatch the truck.</p>
+        <div class="actions">
+          <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/smartbin/">Case study</a>
+          <a class="btn alt" href="https://smart-bins-alpha.vercel.app" target="_blank" rel="noopener">Live app</a>
+          <a class="btn alt" href="https://github.com/awesomeizing/SmartBin" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3: VeilOps -->
+    <section class="chap" data-scene="3" id="veilops" style="--c:#7fd0ff">
+      <div class="hud">
+        <h2>VeilOps</h2>
+        <span class="metric">54 privacy tests</span>
+        <p class="hint">Move your cursor to steer the zero-trust scrubber · Click to seal a SHA-256 passport.</p>
+        <div class="actions">
+          <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/veilops/">Case study</a>
+          <a class="btn alt" href="https://hackathon-web-teal.vercel.app" target="_blank" rel="noopener">Live app</a>
+          <a class="btn alt" href="https://github.com/awesomeizing/Hackathon" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4: Apparel Classification -->
+    <section class="chap" data-scene="4" id="apparel" style="--c:#ff6ea1">
+      <div class="hud">
+        <h2>Apparel ML</h2>
+        <span class="metric">86.47% ViT-B/16</span>
+        <p class="hint">Move your cursor across the garments to sweep the Grad-CAM lens.</p>
+        <div class="actions">
+          <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/apparel-classification/">Case study</a>
+          <a class="btn alt" href="https://github.com/awesomeizing/Apparel-Classification" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5: AeroRun -->
+    <section class="chap" data-scene="5" id="aerorun" style="--c:#ff8a3d">
+      <div class="hud">
+        <h2>AeroRun</h2>
+        <span class="metric">50 creatives (simulated)</span>
+        <p class="hint">Click or hold anywhere to ignite wind-tunnel nitro boost.</p>
+        <div class="actions">
+          <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/aerorun/">Case study</a>
+          <a class="btn alt" href="https://github.com/awesomeizing/AeroRun" target="_blank" rel="noopener">Plan</a>
+          <a class="btn alt" href="https://github.com/awesomeizing/AeroRun-Meta-Ads" target="_blank" rel="noopener">Ads</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6: Comet SEO -->
+    <section class="chap" data-scene="6" id="comet" style="--c:#5cf2d6">
+      <div class="hud">
+        <h2>Comet SEO</h2>
+        <span class="metric">825 / 1,444 alt gaps</span>
+        <p class="hint">Click anywhere in the sky to fire a crawler comet across 28 pages.</p>
+        <div class="actions">
+          <a class="btn" href="https://awesomeizing.github.io/sukesh-portfolio/work/comet-seo-audit/">Case study</a>
+          <a class="btn alt" href="https://github.com/awesomeizing/Comet-SEO-Audit" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7: 7 Interactive Worlds Cartridge Launcher -->
+    <section class="chap worlds-chap" data-scene="7" id="worlds">
+      <div class="world-bg" id="worldBg"></div>
+      <div class="worlds-hud">
+        <div class="worlds-top">
           <div>
-            <div class="stage-tag" id="stageTag">Main portfolio</div>
-            <h3 id="stageTitle">Japanese Woodblock</h3>
-            <p id="stageDesc" style="margin-top:12px">A painted scroll past Mount Fuji. Each print inks itself in as it arrives. Click a print to set it moving, or the sun to make it night.</p>
+            <span class="metric" id="wTag" style="--c:#ffcf56">MAIN PORTFOLIO</span>
+            <h2 id="wTitle">Six Views · Woodblock</h2>
+            <p id="wDesc">Horizontal scroll past Mount Fuji. Each print inks itself in.</p>
           </div>
-          <div class="stage-actions">
-            <a class="btn" id="stageOpen" href="https://awesomeizing.github.io/sukesh-portfolio/">Open Six Views</a>
-            <a class="btn alt" href="worlds/index.html">Theme comparison index</a>
+          <div class="actions" style="margin-top:0">
+            <a class="btn" id="wLaunch" href="https://awesomeizing.github.io/sukesh-portfolio/" style="--c:#ffcf56">Open Six Views</a>
+            <a class="btn alt" href="worlds/index.html">All 7 on one page</a>
           </div>
         </div>
-      </section>
-
-      <nav class="world-rail" id="worldRail" aria-label="Portfolio themes"></nav>
-
-      <div class="sec-head" id="projects">
-        <h2>Six flagship projects</h2>
-        <p>Every claim links to code, a live build, or a labelled simulation.</p>
+        <div class="cartridges" id="cartridges" role="tablist" aria-label="Choose a portfolio world"></div>
       </div>
+    </section>
+  </main>
 
-      <div class="filter-row">
-        <div class="pills" role="tablist" aria-label="Filter projects">
-          <button class="pill active" data-filter="all" type="button">All (6)</button>
-          <button class="pill" data-filter="engineering" type="button">Engineering</button>
-          <button class="pill" data-filter="ai" type="button">AI &amp; ML</button>
-          <button class="pill" data-filter="marketing" type="button">Marketing &amp; SEO</button>
-          <button class="pill" data-filter="live" type="button">Live apps</button>
-        </div>
-        <span class="count" id="countLabel">6 projects</span>
-      </div>
+  <footer class="credits">
+    <span>Sukesh · B.E. CSE Bengaluru (Aug 2027)</span>
+    <nav class="credits-links" aria-label="More builds and contact">
+      <a href="https://github.com/awesomeizing/EmoCraft" target="_blank" rel="noopener">EmoCraft</a>
+      <a href="https://detect-human-vs-machine.vercel.app" target="_blank" rel="noopener">TextScan</a>
+      <a href="https://github.com/awesomeizing/Bravia-ui" target="_blank" rel="noopener">Bravia UI</a>
+      <a href="https://github.com/awesomeizing" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/sukesh-%C3%B8-919b52320/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:awesomeizing@gmail.com">awesomeizing@gmail.com</a>
+    </nav>
+  </footer>
 
-      <section class="projects" id="projectGrid">
-        <!-- KLAY -->
-        <article class="proj" data-cat="engineering ai live">
-          <div class="proj-art">
-            <svg viewBox="0 0 400 400" aria-hidden="true">
-              <path fill="#5b2bd6" d="M0 0h400v400H0z"/>
-              <circle class="anim-ring" cx="200" cy="222" r="150" fill="#ffb52e"/>
-              <path fill="#5b2bd6" d="M134 60h14v330h-14zM252 60h14v330h-14z"/>
-              <path fill="#ff5436" d="M148 98h104v250H148z"/>
-              <circle cx="200" cy="222" r="52" fill="#fff6e0"/>
-              <path class="anim-glide" fill="#ff5436" d="M184 196l46 26-46 26z"/>
-              <text x="18" y="64" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="62" letter-spacing="-3" fill="#fff6e0">KLAY</text>
-            </svg>
-          </div>
-          <div class="proj-body">
-            <div>
-              <h3>KLAY</h3>
-              <p class="proj-flow">hours of gameplay to vertical Shorts</p>
-              <p>A Windows desktop studio that finds moments worth posting in long recordings, reframes them to 9:16 and writes captions, titles and thumbnails on your own machine.</p>
-            </div>
-            <div>
-              <div class="proj-stat"><b>10</b><span>pipeline stages, one human review gate</span></div>
-              <div class="proj-links">
-                <a href="https://awesomeizing.github.io/sukesh-portfolio/work/klay/">Case study</a>
-                <a class="alt" href="https://klay-beta.pages.dev" target="_blank" rel="noopener">Live beta</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- SmartBin+ -->
-        <article class="proj" data-cat="engineering live">
-          <div class="proj-art">
-            <svg viewBox="0 0 400 400" aria-hidden="true">
-              <path fill="#f2c230" d="M0 0h400v400H0z"/>
-              <g class="anim-bar">
-                <path fill="#fff4cc" d="M22 110h80v268H22z"/>
-                <path fill="#1f8a5b" d="M22 314h80v64H22z"/>
-              </g>
-              <g class="anim-bar">
-                <path fill="#fff4cc" d="M114 110h80v268h-80z"/>
-                <path fill="#17321f" d="M114 222h80v156h-80z"/>
-              </g>
-              <g class="anim-bar">
-                <path fill="#fff4cc" d="M206 110h80v268h-80z"/>
-                <path fill="#e8472b" d="M206 148h80v230h-80z"/>
-              </g>
-              <g class="anim-bar">
-                <path fill="#fff4cc" d="M298 110h80v268h-80z"/>
-                <path fill="#1f8a5b" d="M298 268h80v110h-80z"/>
-              </g>
-              <text x="18" y="70" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="58" letter-spacing="-3" fill="#17321f">SmartBin+</text>
-            </svg>
-          </div>
-          <div class="proj-body">
-            <div>
-              <h3>SmartBin+</h3>
-              <p class="proj-flow">how full each bin is to a collection route</p>
-              <p>Ultrasonic sensors measure each bin, a telemetry API decides what counts as full, and a React dashboard plans the route so trucks visit the bins that need it.</p>
-            </div>
-            <div>
-              <div class="proj-stat"><b>4</b><span>bins read by one ESP32 (2 s sense / 60 s upload)</span></div>
-              <div class="proj-links">
-                <a href="https://awesomeizing.github.io/sukesh-portfolio/work/smartbin/">Case study</a>
-                <a class="alt" href="https://smart-bins-alpha.vercel.app" target="_blank" rel="noopener">Live app</a>
-                <a class="alt" href="https://github.com/awesomeizing/SmartBin" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- VeilOps -->
-        <article class="proj" data-cat="engineering live">
-          <div class="proj-art">
-            <svg viewBox="0 0 400 400" aria-hidden="true">
-              <path fill="#14233f" d="M0 0h400v400H0z"/>
-              <g class="anim-ring">
-                <circle cx="200" cy="240" r="190" fill="#7fd0ff"/>
-                <circle cx="200" cy="240" r="154" fill="#14233f"/>
-                <circle cx="200" cy="240" r="118" fill="#7fd0ff"/>
-                <circle cx="200" cy="240" r="82" fill="#14233f"/>
-                <circle cx="200" cy="240" r="46" fill="#7fd0ff"/>
-              </g>
-              <path fill="#ff5c5c" d="M0 206h400v66H0z"/>
-              <path fill="#14233f" d="M26 230h84v18H26zM122 230h40v18h-40zM174 230h112v18H174zM298 230h74v18h-74z"/>
-              <text x="18" y="64" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="62" letter-spacing="-3" fill="#eaf2ff">VeilOps</text>
-            </svg>
-          </div>
-          <div class="proj-body">
-            <div>
-              <h3>VeilOps</h3>
-              <p class="proj-flow">raw logs to metadata safe to send</p>
-              <p>Zero-trust observability built for CICADA 2026. A local collector scrubs secrets and writes a SQLite WAL outbox; only allow-listed metadata crosses with a SHA-256 Signal Passport.</p>
-            </div>
-            <div>
-              <div class="proj-stat"><b>54</b><span>test cases for privacy and isolation</span></div>
-              <div class="proj-links">
-                <a href="https://awesomeizing.github.io/sukesh-portfolio/work/veilops/">Case study</a>
-                <a class="alt" href="https://hackathon-web-teal.vercel.app" target="_blank" rel="noopener">Live app</a>
-                <a class="alt" href="https://github.com/awesomeizing/Hackathon" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Apparel Classification -->
-        <article class="proj" data-cat="ai">
-          <div class="proj-art">
-            <svg viewBox="0 0 400 400" aria-hidden="true">
-              <path fill="#e8477d" d="M0 0h400v400H0z"/>
-              <path fill="#ffd23f" d="M120 96L24 160l34 70 40-22v192h204V208l40 22 34-70-96-64c-30 34-130 34-160 0z"/>
-              <path fill="#2a0b1c" d="M98 400V208l-40 22-34-70 96-64c14 16 46 25 80 25v279z"/>
-              <path d="M112 160h88M98 200h102M98 240h102M98 280h102M98 320h102M98 360h102" stroke="#ffd23f" stroke-width="7"/>
-              <text x="18" y="62" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="62" letter-spacing="-3" fill="#2a0b1c">Apparel</text>
-            </svg>
-          </div>
-          <div class="proj-body">
-            <div>
-              <h3>Apparel Classification</h3>
-              <p class="proj-flow">a photo of a garment to Indian, Western or both</p>
-              <p>Benchmark of MobileNetV3, ResNet-50 and ViT-B/16 across 2,998 garments, verified with Grad-CAM and attention rollout so predictions track fabric and collar details.</p>
-            </div>
-            <div>
-              <div class="proj-stat"><b>86.47%</b><span>accuracy on 451 held-out images (18 tests)</span></div>
-              <div class="proj-links">
-                <a href="https://awesomeizing.github.io/sukesh-portfolio/work/apparel-classification/">Case study</a>
-                <a class="alt" href="https://github.com/awesomeizing/Apparel-Classification" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- AeroRun -->
-        <article class="proj" data-cat="marketing">
-          <div class="proj-art">
-            <svg viewBox="0 0 400 400" aria-hidden="true">
-              <path fill="#f25c22" d="M0 0h400v400H0z"/>
-              <path class="anim-glide" fill="#1f1208" d="M52 318c4-52 12-92 22-106 30 24 64 14 82-10l96 66c34 20 92 18 106 46 6 12 4 26-2 34H62c-8-6-11-16-10-30z"/>
-              <path class="anim-glide" fill="#fff1d6" d="M52 322h308c2 12-1 20-6 26H62c-7-6-10-14-10-26z"/>
-              <path class="anim-glide" d="M166 222l-22 20M190 238l-22 20M214 254l-22 20" stroke="#fff1d6" stroke-width="7" stroke-linecap="round"/>
-              <text x="18" y="66" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="62" letter-spacing="-3" fill="#1f1208">AeroRun</text>
-            </svg>
-          </div>
-          <div class="proj-body">
-            <div>
-              <h3>AeroRun</h3>
-              <p class="proj-flow">a fictional sneaker to a launch plan</p>
-              <p>A 32-page go-to-market plan, 30-day social calendar, 50 finished creatives and a Meta Ads CPA/break-even model (₹1,695 expected vs ₹1,738 ceiling).</p>
-              <p class="proj-note">Fictional product; performance figures are simulated from stated assumptions. Independent concept, not affiliated with Nike, Inc.</p>
-            </div>
-            <div>
-              <div class="proj-stat"><b>50</b><span>creatives for a simulated ₹1,00,000 launch</span></div>
-              <div class="proj-links">
-                <a href="https://awesomeizing.github.io/sukesh-portfolio/work/aerorun/">Case study</a>
-                <a class="alt" href="https://github.com/awesomeizing/AeroRun" target="_blank" rel="noopener">Plan</a>
-                <a class="alt" href="https://github.com/awesomeizing/AeroRun-Meta-Ads" target="_blank" rel="noopener">Ads</a>
-                <a class="alt" href="https://github.com/awesomeizing/AeroRun-Social" target="_blank" rel="noopener">Social</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Comet SEO Audit -->
-        <article class="proj" data-cat="engineering marketing">
-          <div class="proj-art">
-            <svg viewBox="0 0 400 400" aria-hidden="true">
-              <path fill="#0f8a80" d="M0 0h400v400H0z"/>
-              <rect x="28" y="106" width="344" height="18" fill="#ffcf5c"/>
-              <rect x="28" y="138" width="344" height="18" fill="#ffcf5c"/>
-              <rect x="28" y="170" width="220" height="18" fill="#ffcf5c"/>
-              <rect x="28" y="202" width="344" height="18" fill="#0a5f59"/>
-              <rect x="28" y="234" width="344" height="18" fill="#0a5f59"/>
-              <circle class="anim-ring" cx="294" cy="298" r="46" fill="#fdf5dc"/>
-              <path fill="#fdf5dc" d="M262 264L124 128l128 164z"/>
-              <text x="18" y="66" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="64" letter-spacing="-3" fill="#fdf5dc">Comet</text>
-            </svg>
-          </div>
-          <div class="proj-body">
-            <div>
-              <h3>Comet SEO Audit</h3>
-              <p class="proj-flow">a crawl of a real store to a 90-day plan</p>
-              <p>Crawled wearcomet.com with Python, ran Lighthouse across its three main templates and packaged the findings into an 8-tab workbook, 15-page report and 3 SEO articles.</p>
-              <p class="proj-note">Independent educational audit. Not commissioned by or endorsed by Comet (Treqinox Private Limited).</p>
-            </div>
-            <div>
-              <div class="proj-stat"><b>825</b><span>of 1,444 images had no alt text</span></div>
-              <div class="proj-links">
-                <a href="https://awesomeizing.github.io/sukesh-portfolio/work/comet-seo-audit/">Case study</a>
-                <a class="alt" href="https://github.com/awesomeizing/Comet-SEO-Audit" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section class="archive" aria-label="Archive and experiments">
-        <h3>Archive &amp; smaller builds</h3>
-        <div class="archive-list">
-          <div class="archive-item">
-            <div>
-              <b>EmoCraft</b>
-              <p>Local facial-expression recognition for photos and video using Python, ONNX Runtime and Streamlit.</p>
-            </div>
-            <div class="links">
-              <a href="https://github.com/awesomeizing/EmoCraft" target="_blank" rel="noopener">GitHub repo</a>
-            </div>
-          </div>
-          <div class="archive-item">
-            <div>
-              <b>TextScan</b>
-              <p>Browser-only heuristic detector comparing human and AI writing patterns with highlighted word signals.</p>
-            </div>
-            <div class="links">
-              <a href="https://detect-human-vs-machine.vercel.app" target="_blank" rel="noopener">Live app</a>
-              <a href="https://github.com/awesomeizing/Detect-human-vs-machine" target="_blank" rel="noopener">GitHub repo</a>
-            </div>
-          </div>
-          <div class="archive-item">
-            <div>
-              <b>Bravia UI</b>
-              <p>Android TV launcher experiment built in Kotlin and Gradle.</p>
-            </div>
-            <div class="links">
-              <a href="https://github.com/awesomeizing/Bravia-ui" target="_blank" rel="noopener">GitHub repo</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="end" id="about">
-        <div>
-          <h2>About</h2>
-          <p class="big">I’m Sukesh, a computer science student in Bengaluru. I build desktop, backend and full-stack systems, and I plan how they reach people.</p>
-          <p>B.E. Computer Science and Engineering, Global Academy of Technology, Bengaluru (VTU). Expected Aug 2027.</p>
-          <p style="margin-top:12px">Certifications: Machine Learning Specialization (DeepLearning.AI &amp; Stanford), Cloud Computing with AWS (IntrnForte), Digital Marketing (IntrnForte).</p>
-        </div>
-
-        <div>
-          <h2>Skills</h2>
-          <dl>
-            <dt>Engineering</dt><dd>TypeScript, JavaScript and Node.js, Python, C++ on ESP32, SQL, Kotlin</dd>
-            <dt>Systems</dt><dd>REST APIs, OAuth 2.0, PostgreSQL and Supabase, SQLite WAL, Firebase, node:test and pytest</dd>
-            <dt>Creative tech</dt><dd>React, Electron, Astro, FFmpeg, Puppeteer, Vite and Tailwind CSS</dd>
-            <dt>Machine learning</dt><dd>PyTorch (ResNet, ViT, MobileNet), Grad-CAM, Faster-Whisper, ONNX models</dd>
-            <dt>Marketing</dt><dd>Launch strategy, social copywriting, Meta Ads modelling, technical SEO audits</dd>
-          </dl>
-        </div>
-
-        <div id="contact">
-          <h2>Write to me</h2>
-          <p class="big">I’m looking for internships.</p>
-          <div class="hero-actions" style="margin-top:14px">
-            <a class="btn" href="mailto:awesomeizing@gmail.com">awesomeizing@gmail.com</a>
-            <a class="btn alt" href="https://github.com/awesomeizing" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn alt" href="https://www.linkedin.com/in/sukesh-%C3%B8-919b52320/" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <span>Every claim links to its evidence. Press T to switch colour palettes.</span>
-      <span><a href="https://awesomeizing.github.io/sukesh-portfolio/">Six Views (Main Portfolio)</a></span>
-    </footer>
+  <!-- Bottom Arcade Dock -->
+  <div class="dock">
+    <nav class="dock-group" id="navDots" aria-label="Chapters">
+      <button type="button" data-go="0" class="on">Start</button>
+      <button type="button" data-go="1">KLAY</button>
+      <button type="button" data-go="2">SmartBin+</button>
+      <button type="button" data-go="3">VeilOps</button>
+      <button type="button" data-go="4">Apparel</button>
+      <button type="button" data-go="5">AeroRun</button>
+      <button type="button" data-go="6">Comet</button>
+      <button type="button" data-go="7">7 Worlds</button>
+    </nav>
+    <div class="dock-group">
+      <button type="button" id="sfxBtn" aria-pressed="false">SFX: Off</button>
+      <button type="button" id="motionBtn">Pause</button>
+      <a href="https://awesomeizing.github.io/sukesh-portfolio/" style="background:#ffcf56;color:#0c0a12">Six Views ↗</a>
+    </div>
   </div>
 
   <script>
     (() => {
       const html = document.documentElement;
-      const themes = [
-        { id: 'studio', label: 'Studio Charcoal' },
-        { id: 'washi', label: 'Washi Paper' },
-        { id: 'vinyl', label: 'Record Shop' },
-        { id: 'manga', label: 'Manga Print' },
-      ];
-      let tIdx = Math.max(0, themes.findIndex((t) => t.id === localStorage.getItem('sukesh-hub-palette')));
-      const themeName = document.getElementById('themeName');
-      const setTheme = (i) => {
-        tIdx = (i + themes.length) % themes.length;
-        html.dataset.theme = themes[tIdx].id;
-        themeName.textContent = themes[tIdx].label;
-        localStorage.setItem('sukesh-hub-palette', themes[tIdx].id);
-      };
-      setTheme(tIdx);
-      document.getElementById('themeBtn').addEventListener('click', () => setTheme(tIdx + 1));
+      const cv = document.getElementById('stage');
+      const ctx = cv.getContext('2d');
+      const flash = document.getElementById('flash');
+      const main = document.getElementById('reel');
+      const chaps = [...document.querySelectorAll('.chap')];
+      const navBtns = [...document.querySelectorAll('#navDots button')];
 
-      let moving = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let W = 0, H = 0, dpr = 1, t = 0, last = performance.now();
+      let moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let curScene = 0, boost = 0, pulseAt = -9;
+      const mouse = { x: 0.5, y: 0.5, px: 0, py: 0 };
+      const bursts = [];
+
+      const fit = () => {
+        dpr = Math.min(devicePixelRatio || 1, 1.5);
+        W = innerWidth; H = innerHeight;
+        cv.width = Math.floor(W * dpr);
+        cv.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        mouse.px = W * mouse.x;
+        mouse.py = H * mouse.y;
+      };
+      fit();
+      addEventListener('resize', fit, { passive: true });
+
+      /* ---------- Web Audio Arcade SFX (opt-in) ---------- */
+      let sfxOn = false, ac = null;
+      const playTone = (f1, f2, dur = 0.14, type = 'triangle', vol = 0.14) => {
+        if (!sfxOn) return;
+        try {
+          ac ??= new (window.AudioContext || window.webkitAudioContext)();
+          if (ac.state === 'suspended') ac.resume();
+          const now = ac.currentTime;
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(f1, now);
+          o.frequency.exponentialRampToValueAtTime(Math.max(30, f2), now + dur);
+          g.gain.setValueAtTime(vol, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          o.connect(g).connect(ac.destination);
+          o.start(now); o.stop(now + dur);
+        } catch {}
+      };
+      const sfxBtn = document.getElementById('sfxBtn');
+      sfxBtn.addEventListener('click', () => {
+        sfxOn = !sfxOn;
+        sfxBtn.textContent = sfxOn ? 'SFX: On' : 'SFX: Off';
+        sfxBtn.classList.toggle('on', sfxOn);
+        sfxBtn.setAttribute('aria-pressed', String(sfxOn));
+        if (sfxOn) playTone(440, 880, 0.12);
+      });
+
       const motionBtn = document.getElementById('motionBtn');
       const syncMotion = () => {
         html.classList.toggle('still', !moving);
-        motionBtn.textContent = moving ? 'Pause motion' : 'Play motion';
+        motionBtn.textContent = moving ? 'Pause' : 'Play';
       };
       syncMotion();
-      motionBtn.addEventListener('click', () => {
-        moving = !moving;
-        syncMotion();
+      motionBtn.addEventListener('click', () => { moving = !moving; syncMotion(); });
+
+      /* ---------- Chapter navigation ---------- */
+      const goTo = (i) => {
+        i = Math.max(0, Math.min(chaps.length - 1, i));
+        chaps[i].scrollIntoView({ behavior: moving ? 'smooth' : 'auto' });
+      };
+      navBtns.forEach((b) => b.addEventListener('click', () => goTo(+b.dataset.go)));
+      document.getElementById('startReel').addEventListener('click', () => goTo(1));
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const idx = +e.target.dataset.scene;
+            if (idx !== curScene) {
+              curScene = idx;
+              playTone(260 + idx * 45, 390 + idx * 55, 0.08, 'sine', 0.08);
+            }
+            chaps.forEach((c, k) => c.classList.toggle('on', k === idx));
+            navBtns.forEach((b, k) => b.classList.toggle('on', k === idx));
+          }
+        });
+      }, { threshold: 0.48 });
+      chaps.forEach((c) => io.observe(c));
+
+      addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); goTo(curScene + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); goTo(curScene - 1); }
+        else if (curScene === 7 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+          pickWorld(activeWorld + (e.key === 'ArrowRight' ? 1 : -1));
+        } else if (/^[1-7]$/.test(e.key) && curScene === 7) {
+          pickWorld(+e.key - 1);
+        }
       });
 
-      document.addEventListener('keydown', (e) => {
-        if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
-        if (e.key.toLowerCase() === 't') setTheme(tIdx + 1);
+      /* ---------- Interactive Stage Pointer Events ---------- */
+      const triggerFx = (x, y) => {
+        pulseAt = t;
+        boost = 1;
+        bursts.push({ x, y, born: t, col: ['#ffcf56', '#ff4b36', '#4ce0a0', '#7fd0ff', '#ff6ea1'][bursts.length % 5] });
+        if (bursts.length > 14) bursts.shift();
+        if (curScene === 1 || curScene === 5) {
+          flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+          main.classList.remove('shake'); void main.offsetWidth; main.classList.add('shake');
+          playTone(180, 45, 0.22, 'sawtooth', 0.16);
+        } else {
+          playTone(580, 220, 0.16, 'triangle', 0.12);
+        }
+      };
+
+      addEventListener('pointermove', (e) => {
+        mouse.x = e.clientX / Math.max(1, W);
+        mouse.y = e.clientY / Math.max(1, H);
+        mouse.px = e.clientX;
+        mouse.py = e.clientY;
+      }, { passive: true });
+
+      cv.addEventListener('click', (e) => triggerFx(e.clientX, e.clientY));
+      addEventListener('pointerdown', (e) => {
+        if (e.target.closest('a,button,.hud,.dock')) return;
+        triggerFx(e.clientX, e.clientY);
       });
 
+      /* ---------- 7 Worlds Cartridge Selector ---------- */
       const WORLDS = [
-        {
-          name: 'Japanese Woodblock',
-          short: 'Six Views',
-          tag: 'Main portfolio · Astro production build',
-          desc: 'A painted horizontal scroll past Mount Fuji. Each print inks itself in as it arrives. Click a print to set it moving, or the sun to make it night.',
-          img: 'worlds/img/shot-woodblock.jpg',
-          href: 'https://awesomeizing.github.io/sukesh-portfolio/',
-          cta: 'Open Six Views',
+        { title: 'Six Views · Woodblock', short: 'Six Views', tag: 'MAIN PORTFOLIO', desc: 'Painted scroll past Mount Fuji. Each print inks itself in.', img: 'worlds/img/shot-woodblock.jpg', url: 'https://awesomeizing.github.io/sukesh-portfolio/', cta: 'Open Six Views' },
+        { title: 'Island World', short: 'Island 3D', tag: '3D SEAPLANE', desc: 'Fly a seaplane between six islands and land on any build.', img: 'worlds/img/shot-island.jpg', url: 'worlds/island.html', cta: 'Fly Island World' },
+        { title: 'The Sukesh Arc', short: 'Anime', tag: 'ANIME CUT-INS', desc: 'Six legends, eye-flare attacks, screen shake and theme songs.', img: 'worlds/img/shot-anime.jpg', url: 'worlds/anime.html', cta: 'Play Anime Arc' },
+        { title: 'Manga Volume One', short: 'Manga', tag: 'COMIC PANELS', desc: 'Black ink, red SFX bursts and page-turn case studies.', img: 'worlds/img/shot-manga.jpg', url: 'worlds/manga.html', cta: 'Read Manga Vol. 1' },
+        { title: 'Night Train', short: 'Train', tag: 'SUNSET TO SUNRISE', desc: 'Drive an evening train across six landmark stations.', img: 'worlds/img/shot-train.jpg', url: 'worlds/train.html', cta: 'Ride Night Train' },
+        { title: 'Sukesh Records', short: 'Records', tag: 'TURNTABLE', desc: 'Pick a vinyl sleeve and drag the record to scratch it.', img: 'worlds/img/shot-records.jpg', url: 'worlds/records.html', cta: 'Spin Record Shop' },
+        { title: 'Sukesh Town', short: 'Pixel Game', tag: 'PLATFORMER', desc: 'Walk, jump, grab coins and enter six pixel buildings.', img: 'worlds/img/shot-pixel.jpg', url: 'worlds/pixel.html', cta: 'Play Pixel Town' },
+      ];
+      let activeWorld = 0;
+      const cartsEl = document.getElementById('cartridges');
+      const wBg = document.getElementById('worldBg');
+      const wTag = document.getElementById('wTag');
+      const wTitle = document.getElementById('wTitle');
+      const wDesc = document.getElementById('wDesc');
+      const wLaunch = document.getElementById('wLaunch');
+
+      const pickWorld = (i) => {
+        activeWorld = (i + WORLDS.length) % WORLDS.length;
+        const w = WORLDS[activeWorld];
+        wBg.style.backgroundImage = `url('${w.img}')`;
+        wTag.textContent = w.tag;
+        wTitle.textContent = w.title;
+        wDesc.textContent = w.desc;
+        wLaunch.href = w.url;
+        wLaunch.textContent = w.cta;
+        [...cartsEl.children].forEach((el, k) => el.classList.toggle('active', k === activeWorld));
+        playTone(420 + activeWorld * 40, 620 + activeWorld * 40, 0.08, 'triangle', 0.1);
+      };
+      WORLDS.forEach((w, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cart';
+        b.innerHTML = `<img src="${w.img}" alt="" loading="lazy"><span>${w.short}</span>`;
+        b.addEventListener('click', () => pickWorld(i));
+        cartsEl.appendChild(b);
+      });
+      pickWorld(0);
+
+      /* ---------- Canvas Scene Engine ---------- */
+      const TAU = Math.PI * 2;
+      const stars = Array.from({ length: 120 }, (_, i) => ({
+        x: (i * 0.6180339) % 1,
+        y: ((i * 0.381966) % 0.72),
+        r: (i % 3) + 0.8,
+        p: i * 0.7,
+      }));
+      const packets = Array.from({ length: 28 }, (_, i) => ({
+        x: Math.random(),
+        y: 0.18 + Math.random() * 0.64,
+        sp: 0.14 + (i % 5) * 0.04,
+        secret: i % 3 === 0,
+      }));
+
+      const sky = (c1, c2) => {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, c1);
+        g.addColorStop(1, c2);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      };
+
+      const drawBursts = () => {
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          const age = t - b.born;
+          if (age > 1.2) { bursts.splice(i, 1); continue; }
+          const k = age / 1.2;
+          ctx.save();
+          ctx.globalAlpha = 1 - k;
+          ctx.strokeStyle = b.col;
+          ctx.lineWidth = 3 * (1 - k);
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, 18 + k * 140, 0, TAU);
+          ctx.stroke();
+          for (let j = 0; j < 10; j++) {
+            const a = (j / 10) * TAU + i;
+            const r = 12 + k * 120;
+            ctx.fillStyle = j % 2 ? '#fff' : b.col;
+            ctx.fillRect(b.x + Math.cos(a) * r - 2, b.y + Math.sin(a) * r - 2, 4, 4);
+          }
+          ctx.restore();
+        }
+      };
+
+      const scenes = [
+        // 0: Hero Panorama (Dusk over Fuji & City Waves)
+        () => {
+          sky('#120c24', '#c9432d');
+          const px = (mouse.x - 0.5) * 40;
+          const py = (mouse.y - 0.5) * 24;
+          // Twinkling stars
+          ctx.fillStyle = '#fff6d6';
+          stars.forEach((s) => {
+            ctx.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(t * 1.4 + s.p));
+            ctx.fillRect(s.x * W + px * 0.2, s.y * H + py * 0.2, s.r, s.r);
+          });
+          ctx.globalAlpha = 1;
+          // Giant Sun
+          const sx = W * 0.72 + px * 0.4, sy = H * 0.44 + py * 0.4, sr = Math.min(W, H) * 0.16;
+          const rg = ctx.createRadialGradient(sx, sy, sr * 0.2, sx, sy, sr * 2.2);
+          rg.addColorStop(0, '#ffcf56'); rg.addColorStop(0.5, 'rgba(255,75,54,0.35)'); rg.addColorStop(1, 'transparent');
+          ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(sx, sy, sr * 2.2, 0, TAU); ctx.fill();
+          ctx.fillStyle = '#ff4b36'; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, TAU); ctx.fill();
+          // Fuji silhouette
+          ctx.fillStyle = '#1d2b4d';
+          ctx.beginPath();
+          ctx.moveTo(W * 0.46 + px * 0.6, H * 0.76);
+          ctx.lineTo(W * 0.68 + px * 0.6, H * 0.42);
+          ctx.lineTo(W * 0.75 + px * 0.6, H * 0.42);
+          ctx.lineTo(W * 0.96 + px * 0.6, H * 0.76);
+          ctx.closePath(); ctx.fill();
+          // Moving Ocean Waves
+          for (let l = 0; l < 3; l++) {
+            ctx.fillStyle = ['#1b3d63', '#122845', '#0c0a12'][l];
+            ctx.beginPath();
+            const base = H * (0.68 + l * 0.08);
+            ctx.moveTo(0, H);
+            for (let x = 0; x <= W + 24; x += 24) {
+              const y = base + Math.sin(x * 0.008 + t * (1.2 + l * 0.4) + l) * (18 - l * 3);
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+          }
         },
-        {
-          name: 'Island World',
-          short: 'Island World',
-          tag: '3D flight edition',
-          desc: 'Fly a seaplane across six islands. Point at an island or land beside it to open its case study.',
-          img: 'worlds/img/shot-island.jpg',
-          href: 'worlds/island.html',
-          cta: 'Launch Island World',
+
+        // 1: KLAY Cinema Reel
+        () => {
+          sky('#1b0d38', '#4d1970');
+          // Projector Cone
+          ctx.fillStyle = 'rgba(255, 207, 86, 0.14)';
+          ctx.beginPath();
+          ctx.moveTo(W * 0.12, H * 0.2);
+          ctx.lineTo(W, H * 0.04);
+          ctx.lineTo(W, H * 0.88);
+          ctx.closePath(); ctx.fill();
+          // Moving 35mm Filmstrip
+          const fy = H * 0.28, fh = Math.min(220, H * 0.34);
+          ctx.fillStyle = '#0e0918'; ctx.fillRect(0, fy, W, fh);
+          const fw = 220, off = (t * (110 + boost * 400)) % fw;
+          for (let x = -fw; x < W + fw; x += fw) {
+            const X = x - off;
+            ctx.fillStyle = '#ff5436';
+            ctx.fillRect(X + 12, fy + 24, fw - 24, fh - 48);
+            ctx.fillStyle = '#ffb52e';
+            ctx.fillRect(X + 26, fy + 40, (fw - 52) * 0.6, 18);
+            ctx.fillStyle = '#fff6e0';
+            for (let p = 0; p < 5; p++) {
+              ctx.fillRect(X + 14 + p * 42, fy + 7, 22, 10);
+              ctx.fillRect(X + 14 + p * 42, fy + fh - 17, 22, 10);
+            }
+          }
+          // Audio EQ Spectrum
+          const bars = 28, bw = Math.min(22, W * 0.6 / bars);
+          for (let i = 0; i < bars; i++) {
+            const h = (0.25 + 0.75 * Math.abs(Math.sin(t * 4.5 + i * 0.45))) * H * 0.22;
+            ctx.fillStyle = i % 3 ? '#ffb52e' : '#ff5436';
+            ctx.fillRect(W * 0.52 + i * (bw + 6), H * 0.84 - h, bw, h);
+          }
         },
-        {
-          name: 'The Sukesh Arc',
-          short: 'Anime Cast',
-          tag: 'Character cut-in edition',
-          desc: 'Six legends present one project each, with eye-flare cut-ins, screen shake and their own song.',
-          img: 'worlds/img/shot-anime.jpg',
-          href: 'worlds/anime.html',
-          cta: 'Launch Anime Cast',
+
+        // 2: SmartBin+ Ultrasonic City
+        () => {
+          sky('#071d1b', '#134237');
+          const lv = [0.24, 0.58, 0.86, 0.41];
+          const cols = ['#4ce0a0', '#f2c230', '#ff4b36', '#4ce0a0'];
+          const gap = Math.min(130, W * 0.16);
+          const startX = W * 0.55 - gap * 1.5;
+          lv.forEach((v, i) => {
+            const x = startX + i * gap, bw = Math.min(78, gap * 0.62), bh = H * 0.42;
+            const pulse = 0.05 * Math.sin(t * 2.5 + i) + boost * 0.08;
+            const fill = Math.min(1, v + pulse);
+            const y0 = H * 0.74 - bh;
+            ctx.fillStyle = 'rgba(255,255,255,0.12)';
+            ctx.fillRect(x, y0, bw, bh);
+            ctx.fillStyle = cols[i];
+            ctx.fillRect(x, H * 0.74 - bh * fill, bw, bh * fill);
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5;
+            ctx.strokeRect(x, y0, bw, bh);
+            // Sonar Rings
+            const rk = (t * 0.9 + i * 0.25 + boost) % 1;
+            ctx.strokeStyle = `rgba(76, 224, 160, ${1 - rk})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(x + bw / 2, y0 - 14, 8 + rk * 52, Math.PI * 1.15, Math.PI * 1.85);
+            ctx.stroke();
+          });
+          // Moving Collection Truck
+          const tx = ((t * (120 + boost * 220)) % (W + 240)) - 120;
+          ctx.fillStyle = '#0c0a12'; ctx.fillRect(0, H * 0.74, W, H * 0.26);
+          ctx.fillStyle = '#4ce0a0'; ctx.fillRect(tx, H * 0.74 - 58, 96, 48);
+          ctx.fillStyle = '#f7f1e3'; ctx.fillRect(tx + 96, H * 0.74 - 40, 40, 30);
+          ctx.fillStyle = '#111';
+          ctx.beginPath(); ctx.arc(tx + 24, H * 0.74 - 8, 12, 0, TAU); ctx.arc(tx + 114, H * 0.74 - 8, 12, 0, TAU); ctx.fill();
         },
-        {
-          name: 'Manga Volume One',
-          short: 'Manga Vol. 1',
-          tag: 'Comic print edition',
-          desc: 'Chapters in black ink, red and halftone dots, with a drawn scene for every project and an original hero.',
-          img: 'worlds/img/shot-manga.jpg',
-          href: 'worlds/manga.html',
-          cta: 'Launch Manga Vol. 1',
+
+        // 3: VeilOps Zero-Trust Scrubber
+        () => {
+          sky('#081226', '#142b54');
+          const shieldX = mouse.px > 40 ? mouse.px : W * 0.56;
+          // Concentric Reactor
+          for (let r = 1; r <= 5; r++) {
+            ctx.strokeStyle = `rgba(127, 208, 255, ${0.22 - r * 0.03})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(shieldX, H * 0.48, r * 65 + Math.sin(t * 2 + r) * 8, 0, TAU);
+            ctx.stroke();
+          }
+          // Shield Beam
+          ctx.strokeStyle = '#ff5c5c';
+          ctx.lineWidth = 4 + boost * 6;
+          ctx.beginPath(); ctx.moveTo(shieldX, 0); ctx.lineTo(shieldX, H); ctx.stroke();
+
+          // Packets flying left-to-right
+          packets.forEach((p) => {
+            if (moving) p.x = (p.x + p.sp * 0.014) % 1;
+            const px = p.x * W, py = p.y * H;
+            if (p.secret && px > shieldX - 8) {
+              ctx.fillStyle = 'rgba(255, 92, 92, 0.35)';
+              ctx.fillRect(shieldX - 4, py - 8, 12, 16);
+            } else {
+              ctx.fillStyle = p.secret ? '#ff5c5c' : '#7fd0ff';
+              ctx.fillRect(px - 20, py - 7, 40, 14);
+            }
+          });
         },
-        {
-          name: 'Night Train',
-          short: 'Night Train',
-          tag: 'Sunset to sunrise scroll',
-          desc: 'Scroll to drive an evening train from sunset to sunrise. Every project is a station with its own landmark and punched ticket.',
-          img: 'worlds/img/shot-train.jpg',
-          href: 'worlds/train.html',
-          cta: 'Launch Night Train',
+
+        // 4: Apparel Grad-CAM Scanner
+        () => {
+          sky('#2e091b', '#8f1b4c');
+          const cx = W * 0.65, cy = H * 0.46;
+          ctx.save(); ctx.translate(cx, cy);
+          const sc = Math.min(W, H) * 0.0024;
+          ctx.scale(sc, sc);
+          // Garment silhouette
+          ctx.fillStyle = '#ffd23f';
+          ctx.beginPath();
+          ctx.moveTo(-60, -140); ctx.lineTo(-165, -70); ctx.lineTo(-130, 5); ctx.lineTo(-90, -18);
+          ctx.lineTo(-90, 160); ctx.lineTo(90, 160); ctx.lineTo(90, -18); ctx.lineTo(130, 5);
+          ctx.lineTo(165, -70); ctx.lineTo(60, -140); ctx.closePath(); ctx.fill();
+          ctx.restore();
+          // Grad-CAM Heatmap Scanner following cursor
+          const lx = mouse.px || cx, ly = mouse.py || cy;
+          const hg = ctx.createRadialGradient(lx, ly, 10, lx, ly, 170);
+          hg.addColorStop(0, 'rgba(255, 50, 50, 0.75)');
+          hg.addColorStop(0.5, 'rgba(255, 210, 63, 0.35)');
+          hg.addColorStop(1, 'transparent');
+          ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(lx, ly, 170, 0, TAU); ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(lx, ly, 90, 0, TAU); ctx.stroke();
         },
-        {
-          name: 'Sukesh Records',
-          short: 'Record Shop',
-          tag: 'Turntable edition',
-          desc: 'Pick a vinyl sleeve from the crate and its own song plays. Drag the record on the platter to scratch it.',
-          img: 'worlds/img/shot-records.jpg',
-          href: 'worlds/records.html',
-          cta: 'Launch Record Shop',
+
+        // 5: AeroRun Wind Tunnel
+        () => {
+          sky('#2e1106', '#cc4310');
+          const sp = 280 + boost * 700;
+          // Speed Streaks
+          for (let i = 0; i < 32; i++) {
+            const y = ((i * 37) % 100) / 100 * H;
+            const l = 90 + (i % 5) * 80 + boost * 160;
+            const x = W - ((t * sp + i * 190) % (W + l));
+            ctx.fillStyle = i % 3 ? 'rgba(255,241,214,0.45)' : 'rgba(31,18,8,0.6)';
+            ctx.fillRect(x, y, l, 4 + (i % 4) * 3);
+          }
+          // Sneaker Silhouette
+          ctx.save();
+          ctx.translate(W * 0.64, H * 0.45 + Math.sin(t * 6) * 8);
+          ctx.rotate(-0.14 - boost * 0.08);
+          const s = Math.min(W, H) * 0.0017;
+          ctx.scale(s, s);
+          ctx.fillStyle = '#1f1208';
+          ctx.beginPath();
+          ctx.moveTo(-170, 40); ctx.quadraticCurveTo(-185, -110, -140, -120);
+          ctx.quadraticCurveTo(-80, -125, -60, -80); ctx.quadraticCurveTo(40, -30, 160, 10);
+          ctx.quadraticCurveTo(190, 30, 180, 58); ctx.lineTo(-170, 58); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#fff1d6'; ctx.fillRect(-170, 52, 354, 24);
+          ctx.restore();
         },
-        {
-          name: 'Sukesh Town',
-          short: 'Pixel Town',
-          tag: 'Playable 2D platformer',
-          desc: 'Walk, jump and collect coins. Six buildings open when you reach them, and the sky turns from day to night.',
-          img: 'worlds/img/shot-pixel.jpg',
-          href: 'worlds/pixel.html',
-          cta: 'Launch Pixel Town',
+
+        // 6: Comet SEO Star Grid
+        () => {
+          sky('#063632', '#0e6961');
+          const cols = 12, rows = 6;
+          const cw = W / cols, rh = H / rows;
+          const cx = ((t * 0.25) % 1.3 - 0.15) * W;
+          const cy = H * 0.15 + ((t * 0.25) % 1.3) * H * 0.5;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const x = (c + 0.5) * cw, y = (r + 0.5) * rh;
+              const d = Math.hypot(x - cx, y - cy);
+              ctx.fillStyle = d < 220 ? '#ffcf56' : 'rgba(255,255,255,0.12)';
+              ctx.fillRect(x - 14, y - 9, 28, 18);
+            }
+          }
+          // Blazing Comet
+          const cg = ctx.createLinearGradient(cx, cy, cx - 260, cy - 120);
+          cg.addColorStop(0, '#fff'); cg.addColorStop(1, 'transparent');
+          ctx.fillStyle = cg;
+          ctx.beginPath(); ctx.moveTo(cx, cy - 18); ctx.lineTo(cx - 280, cy - 140); ctx.lineTo(cx, cy + 18); ctx.fill();
+          ctx.fillStyle = '#fdf5dc'; ctx.beginPath(); ctx.arc(cx, cy, 22, 0, TAU); ctx.fill();
+        },
+
+        // 7: 7 Worlds Backdrop (quiet dark)
+        () => {
+          ctx.clearRect(0, 0, W, H);
         },
       ];
 
-      const rail = document.getElementById('worldRail');
-      const stageImg = document.getElementById('stageImg');
-      const stageTag = document.getElementById('stageTag');
-      const stageTitle = document.getElementById('stageTitle');
-      const stageDesc = document.getElementById('stageDesc');
-      const stageOpen = document.getElementById('stageOpen');
-      let activeWorld = 0;
-
-      const selectWorld = (idx) => {
-        activeWorld = idx;
-        const w = WORLDS[idx];
-        stageImg.src = w.img;
-        stageImg.alt = `${w.name} portfolio preview`;
-        stageTag.textContent = w.tag;
-        stageTitle.textContent = w.name;
-        stageDesc.textContent = w.desc;
-        stageOpen.href = w.href;
-        stageOpen.textContent = w.cta;
-        [...rail.children].forEach((b, i) => b.classList.toggle('active', i === idx));
+      const loop = (now) => {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        if (moving) t += dt;
+        boost *= 0.94;
+        scenes[curScene]?.();
+        drawBursts();
+        requestAnimationFrame(loop);
       };
-
-      WORLDS.forEach((w, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'rail-item';
-        btn.innerHTML = `<img src="${w.img}" alt="" loading="lazy"><span>${w.short}</span>`;
-        btn.addEventListener('click', () => selectWorld(i));
-        rail.appendChild(btn);
-      });
-      selectWorld(0);
-
-      const pills = [...document.querySelectorAll('.pill')];
-      const cards = [...document.querySelectorAll('#projectGrid .proj')];
-      const countLabel = document.getElementById('countLabel');
-      pills.forEach((p) => {
-        p.addEventListener('click', () => {
-          pills.forEach((x) => x.classList.remove('active'));
-          p.classList.add('active');
-          const f = p.dataset.filter;
-          let shown = 0;
-          cards.forEach((c) => {
-            const match = f === 'all' || c.dataset.cat.split(' ').includes(f);
-            c.classList.toggle('hidden', !match);
-            if (match) shown++;
-          });
-          countLabel.textContent = `${shown} ${shown === 1 ? 'project' : 'projects'}`;
-        });
-      });
+      requestAnimationFrame(loop);
     })();
   </script>
 </body>
