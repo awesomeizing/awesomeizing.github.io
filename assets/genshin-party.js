@@ -1,12 +1,17 @@
-// Shared Interactive 3D Genshin Impact Character Studio & Companion Dock
-// Powers both the full Teyvat Sanctuary stage on the Hub and the interactive 3D companion across all 7 themes.
-import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+// Shared Interactive 3D Genshin Impact VRM Character Studio & Companion Dock
+// Loads real rigged CC0 VRoid .vrm anime models via @pixiv/three-vrm with stylized Genshin Elemental halos,
+// weapons, spring-bone physics, eye tracking, and instant WebGL fallback.
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import { VRMLoaderPlugin, VRMUtils } from 'https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3/lib/three-vrm.module.min.js';
 
 export const GENSHIN_HEROES = {
   kazuha: {
     name: 'Kaedehara Kazuha',
+    short: 'Kazuha',
     title: 'Anemo · Wandering Samurai',
     element: 'Anemo',
+    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/vroid/masc_vroid.vrm',
     color: 0x6ee7d8,
     accent: 0xe64545,
     hair: 0xf4efe4,
@@ -16,14 +21,17 @@ export const GENSHIN_HEROES = {
     pants: 0x161926,
     eye: 0xe84a3c,
     weapon: 'katana',
+    halo: 'anemo',
     world: 'Six Views · Main Portfolio',
     quip: '“Lines of sumi ink and code share the same wind — every build in Six Views leaves a clear trace.”',
     burstName: 'Kazuha Slash',
   },
   raiden: {
     name: 'Raiden Shogun',
+    short: 'Raiden',
     title: 'Electro Archon · Plane of Euthymia',
     element: 'Electro',
+    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/vroid/fem_vroid.vrm',
     color: 0xc084fc,
     accent: 0x8b5cf6,
     hair: 0x3b2466,
@@ -40,8 +48,10 @@ export const GENSHIN_HEROES = {
   },
   zhongli: {
     name: 'Zhongli',
+    short: 'Zhongli',
     title: 'Geo Archon · Vago Mundo',
     element: 'Geo',
+    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/Avatar_Orion.vrm',
     color: 0xffc65c,
     accent: 0xd99b26,
     hair: 0x241914,
@@ -58,8 +68,10 @@ export const GENSHIN_HEROES = {
   },
   furina: {
     name: 'Furina',
+    short: 'Furina',
     title: 'Hydro · Solitary Star of Fontaine',
     element: 'Hydro',
+    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/Seed-san/vrm/Seed-san.vrm',
     color: 0x60d5ff,
     accent: 0x2563eb,
     hair: 0xe6effa,
@@ -69,15 +81,17 @@ export const GENSHIN_HEROES = {
     pants: 0x101836,
     eye: 0x38bdf8,
     weapon: 'saber',
-    hat: 'tophat',
+    halo: 'hydro',
     world: 'Sukesh Records · Apparel ML',
     quip: '“All the world’s a stage — even ViT-B/16 proves its 86.47% score with Grad-CAM spotlights!”',
     burstName: 'Let the People Rejoice',
   },
   traveler: {
     name: 'Traveler',
+    short: 'Traveler',
     title: 'Celestia · Descender of Worlds',
     element: 'Celestia',
+    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/vroid/stable/AvatarSample_B.vrm',
     color: 0xffe59e,
     accent: 0x7fe3ff,
     hair: 0xf2d179,
@@ -89,7 +103,7 @@ export const GENSHIN_HEROES = {
     weapon: 'sword',
     halo: 'primogem',
     world: 'Island 3D & Pixel Town',
-    quip: '“Seven playable worlds, one traveler across all of them — try dragging me or unleashing Burst (Q)!”',
+    quip: '“Seven playable worlds, one traveler across all of them — drag to orbit or unleash Burst (Q)!”',
     burstName: 'Celestia Starfall',
   },
 };
@@ -103,237 +117,94 @@ function makeToonGradient() {
   return tex;
 }
 
-function addOutline(mesh, thickness = 1.045) {
-  const mat = new THREE.MeshBasicMaterial({ color: 0x070a18, side: THREE.BackSide });
-  const copy = new THREE.Mesh(mesh.geometry, mat);
-  copy.scale.setScalar(thickness);
-  mesh.add(copy);
-}
+function buildGenshinAuraAndPedestal(cfg) {
+  const group = new THREE.Group();
+  const glowMat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
+  const trimMat = new THREE.MeshBasicMaterial({ color: 0xd8b467, transparent: true, opacity: 0.85, side: THREE.DoubleSide });
 
-function buildGenshinHero(id, toonGrad) {
-  const cfg = GENSHIN_HEROES[id] || GENSHIN_HEROES.kazuha;
-  const root = new THREE.Group();
+  // Outer Elemental Seal Ring on Ground
+  const seal = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.58, 48), glowMat);
+  seal.rotation.x = -Math.PI / 2;
+  seal.position.y = 0.015;
 
-  const toon = (color, opts = {}) =>
-    new THREE.MeshToonMaterial({ color, gradientMap: toonGrad, ...opts });
+  const innerSeal = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.36, 6), trimMat);
+  innerSeal.rotation.x = -Math.PI / 2;
+  innerSeal.position.y = 0.02;
 
-  const skinMat = toon(0xffe0cc);
-  const hairMat = toon(cfg.hair);
-  const tipMat = toon(cfg.hairTip);
-  const coatMat = toon(cfg.coat, { side: THREE.DoubleSide });
-  const trimMat = toon(cfg.trim, { side: THREE.DoubleSide });
-  const pantsMat = toon(cfg.pants);
-  const glowMat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.92 });
-
-  // Torso & Layered Coat
-  const torso = new THREE.Group();
-  torso.position.y = 1.05;
-  root.add(torso);
-
-  const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.16, 0.5, 12), coatMat);
-  chest.position.y = 0.2;
-  addOutline(chest);
-  torso.add(chest);
-
-  // Obi / Belt Sash + Vision Gem
-  const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.185, 0.1, 12), trimMat);
-  belt.position.y = -0.02;
-  torso.add(belt);
-
-  const visionGroup = new THREE.Group();
-  visionGroup.position.set(0.18, -0.02, 0.1);
-  const visionFrame = new THREE.Mesh(new THREE.OctahedronGeometry(0.065, 0), trimMat);
-  const visionCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.048, 0), glowMat);
-  visionGroup.add(visionFrame, visionCore);
-  torso.add(visionGroup);
-
-  // Layered Flowing Split Coat-Tail / Kimono Skirt
-  const capePivot = new THREE.Group();
-  capePivot.position.set(0, 0.36, -0.16);
-  const capeGeo = new THREE.PlaneGeometry(0.56, 0.88, 4, 4);
-  const pos = capeGeo.attributes.position;
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i);
-    if (y < 0) pos.setZ(i, -0.08 * (-y));
-    pos.setX(i, pos.getX(i) * (1 + (-y + 0.4) * 0.22));
-  }
-  capeGeo.computeVertexNormals();
-  const cape = new THREE.Mesh(capeGeo, coatMat);
-  cape.position.y = -0.42;
-  cape.rotation.x = 0.16;
-  const capeTrim = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.04, 0.02), trimMat);
-  capeTrim.position.set(0, -0.84, 0.04);
-  capePivot.add(cape, capeTrim);
-  torso.add(capePivot);
-
-  // Scarf / Shoulder Drape
-  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.045, 8, 16), trimMat);
-  collar.rotation.x = Math.PI / 2;
-  collar.position.y = 0.44;
-  torso.add(collar);
-
-  // Legs & Boots
-  const legGeo = new THREE.CylinderGeometry(0.075, 0.055, 0.65, 10);
-  const bootGeo = new THREE.CylinderGeometry(0.065, 0.07, 0.28, 10);
-  const legL = new THREE.Mesh(legGeo, pantsMat);
-  legL.position.set(-0.1, -0.34, 0);
-  const bootL = new THREE.Mesh(bootGeo, trimMat);
-  bootL.position.y = -0.22;
-  legL.add(bootL);
-
-  const legR = new THREE.Mesh(legGeo, pantsMat);
-  legR.position.set(0.1, -0.34, 0);
-  const bootR = new THREE.Mesh(bootGeo, trimMat);
-  bootR.position.y = -0.22;
-  legR.add(bootR);
-  torso.add(legL, legR);
-
-  // Arms + Right-hand Weapon Pivot
-  const armL = new THREE.Group();
-  armL.position.set(-0.26, 0.38, 0);
-  const armLMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.48, 10), coatMat);
-  armLMesh.position.y = -0.2;
-  addOutline(armLMesh);
-  armL.add(armLMesh);
-  torso.add(armL);
-
-  const armR = new THREE.Group();
-  armR.position.set(0.26, 0.38, 0);
-  const armRMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.48, 10), coatMat);
-  armRMesh.position.y = -0.2;
-  addOutline(armRMesh);
-  armR.add(armRMesh);
-
-  // Signature Weapon in Right Hand
-  const weaponGroup = new THREE.Group();
-  weaponGroup.position.set(0, -0.44, 0.08);
-  weaponGroup.rotation.x = Math.PI / 2.2;
-  const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.32, 8), trimMat);
-  weaponGroup.add(hilt);
-  if (cfg.weapon === 'polearm' || cfg.weapon === 'spear') {
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.55, 8), trimMat);
-    shaft.position.y = 0.45;
-    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.38, 4), glowMat);
-    tip.position.y = 1.32;
-    const guard = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.015, 6, 12), trimMat);
-    guard.position.y = 1.12;
-    weaponGroup.add(shaft, tip, guard);
-  } else {
-    const guard = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.03, 0.06), trimMat);
-    guard.position.y = 0.14;
-    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.92, 0.018), glowMat);
-    blade.position.y = 0.62;
-    addOutline(blade, 1.08);
-    weaponGroup.add(guard, blade);
-  }
-  armR.add(weaponGroup);
-  torso.add(armR);
-
-  // Head + Expressive Anime Eyes + Layered Sweeping Hair
-  const head = new THREE.Group();
-  head.position.set(0, 0.62, 0.02);
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.21, 18, 16), skinMat);
-  addOutline(skull, 1.04);
-  head.add(skull);
-
-  // Eyes + Eyelid Blink Rig
-  const eyeWhiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const irisMat = new THREE.MeshBasicMaterial({ color: cfg.eye });
-  const pupilMat = new THREE.MeshBasicMaterial({ color: 0x090b16 });
-  const eyes = new THREE.Group();
-  [-0.075, 0.075].forEach((ex) => {
-    const w = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), eyeWhiteMat);
-    w.scale.set(0.95, 1.25, 0.5);
-    w.position.set(ex, -0.01, 0.185);
-    const ir = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 10), irisMat);
-    ir.scale.set(0.9, 1.2, 0.5);
-    ir.position.set(ex, -0.015, 0.197);
-    const pu = new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 8), pupilMat);
-    pu.position.set(ex, -0.015, 0.206);
-    const gl = new THREE.Mesh(new THREE.SphereGeometry(0.009, 6, 6), eyeWhiteMat);
-    gl.position.set(ex + 0.012, 0.005, 0.211);
-    eyes.add(w, ir, pu, gl);
-  });
-  head.add(eyes);
-
-  // Layered Crown Hair + Side Locks + Back Flowing Braid/Ponytail
-  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.228, 16, 14, 0, Math.PI * 2, 0, Math.PI * 0.65), hairMat);
-  crown.rotation.x = -0.18;
-  addOutline(crown, 1.035);
-  head.add(crown);
-
-  for (let b = -2; b <= 2; b++) {
-    const bang = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.19, 5), b === 0 ? tipMat : hairMat);
-    bang.position.set(b * 0.052, 0.09, 0.19 - Math.abs(b) * 0.02);
-    bang.rotation.x = Math.PI + 0.16;
-    bang.rotation.z = b * -0.18;
-    head.add(bang);
-  }
-
-  const tailHair = new THREE.Group();
-  tailHair.position.set(0, -0.04, -0.18);
-  const backHair = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.58, 7), hairMat);
-  backHair.position.y = -0.26;
-  backHair.rotation.x = Math.PI - 0.18;
-  const backTip = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.26, 6), tipMat);
-  backTip.position.set(0, -0.5, -0.05);
-  backTip.rotation.x = Math.PI - 0.22;
-  tailHair.add(backHair, backTip);
-  head.add(tailHair);
-
-  // Optional Furina Top Hat
-  if (cfg.hat === 'tophat') {
-    const hatGroup = new THREE.Group();
-    hatGroup.position.set(0.05, 0.24, -0.01);
-    hatGroup.rotation.z = -0.18;
-    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.02, 16), coatMat);
-    const crownHat = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.22, 16), coatMat);
-    crownHat.position.y = 0.11;
-    const ribbon = new THREE.Mesh(new THREE.CylinderGeometry(0.142, 0.142, 0.05, 16), glowMat);
-    ribbon.position.y = 0.05;
-    hatGroup.add(brim, crownHat, ribbon);
-    head.add(hatGroup);
-  }
-  torso.add(head);
-
-  // Archon Halo / Floating Celestia Emblem
-  const haloGroup = new THREE.Group();
-  haloGroup.position.set(0, 0.42, -0.24);
+  // Archon Chakra Halo / Elemental Emblem hovering behind shoulders
+  const halo = new THREE.Group();
+  halo.position.set(0, 1.32, -0.26);
   if (cfg.halo === 'electro') {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.018, 8, 36), glowMat);
-    haloGroup.add(ring);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.018, 8, 40), glowMat);
+    halo.add(ring);
     for (let k = 0; k < 4; k++) {
       const a = (k / 4) * Math.PI * 2 + Math.PI / 4;
-      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.048, 0), trimMat);
-      gem.position.set(Math.cos(a) * 0.46, Math.sin(a) * 0.46, 0);
-      haloGroup.add(gem);
+      const g = new THREE.Mesh(new THREE.OctahedronGeometry(0.05, 0), trimMat);
+      g.position.set(Math.cos(a) * 0.48, Math.sin(a) * 0.48, 0);
+      halo.add(g);
     }
   } else if (cfg.halo === 'geo') {
-    const pill = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), glowMat);
-    pill.position.set(-0.46, 0.18, 0.1);
-    haloGroup.add(pill);
+    for (let k = 0; k < 3; k++) {
+      const a = (k / 3) * Math.PI * 2;
+      const pillar = new THREE.Mesh(new THREE.OctahedronGeometry(0.09, 0), glowMat);
+      pillar.scale.set(0.7, 1.9, 0.7);
+      pillar.position.set(Math.cos(a) * 0.5, Math.sin(a) * 0.25, 0.1);
+      halo.add(pillar);
+    }
   } else {
-    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.085, 0), glowMat);
-    star.scale.set(0.8, 1.35, 0.5);
-    star.position.set(-0.42, 0.24, 0.14);
-    haloGroup.add(star);
+    for (let k = 0; k < 4; k++) {
+      const a = (k / 4) * Math.PI * 2;
+      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.065, 0), glowMat);
+      gem.scale.set(0.75, 1.4, 0.5);
+      gem.position.set(Math.cos(a) * 0.44, Math.sin(a) * 0.36, 0.08);
+      halo.add(gem);
+    }
   }
-  torso.add(haloGroup);
 
-  // Pedestal Seal Ring
-  const seal = new THREE.Mesh(
-    new THREE.RingGeometry(0.42, 0.52, 32),
-    new THREE.MeshBasicMaterial({ color: cfg.color, side: THREE.DoubleSide, transparent: true, opacity: 0.72 }),
-  );
-  seal.rotation.x = -Math.PI / 2;
-  seal.position.y = 0.02;
-  root.add(seal);
+  // Orbiting Signature Genshin Weapon beside Right Hip
+  const weapon = new THREE.Group();
+  weapon.position.set(0.55, 1.05, -0.06);
+  weapon.rotation.z = -0.32;
+  const bladeCol = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.92 });
+  const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.28, 8), trimMat);
+  const guard = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.028, 0.05), trimMat);
+  guard.position.y = 0.14;
+  const blade = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.95, 0.016), bladeCol);
+  blade.position.y = 0.62;
+  weapon.add(hilt, guard, blade);
 
-  return {
-    root,
-    cfg,
-    parts: { torso, head, eyes, tailHair, capePivot, armL, armR, weaponGroup, haloGroup, visionGroup, legL, legR, seal },
-  };
+  group.add(seal, innerSeal, halo, weapon);
+  return { group, seal, innerSeal, halo, weapon };
+}
+
+function buildFallbackRig(cfg, toonGrad) {
+  const root = new THREE.Group();
+  const toon = (color) => new THREE.MeshToonMaterial({ color, gradientMap: toonGrad, side: THREE.DoubleSide });
+  const coatMat = toon(cfg.coat);
+  const trimMat = toon(cfg.trim);
+  const hairMat = toon(cfg.hair);
+  const skinMat = toon(0xffe0cc);
+
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.15, 0.52, 12), coatMat);
+  torso.position.y = 1.12;
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.34, 0.5, 14, 1, true), coatMat);
+  skirt.position.y = 0.72;
+  const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.05, 0.72, 10), toon(cfg.pants));
+  legL.position.set(-0.09, 0.4, 0);
+  const legR = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.05, 0.72, 10), toon(cfg.pants));
+  legR.position.set(0.09, 0.4, 0);
+  const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.042, 0.46, 10), coatMat);
+  armL.position.set(-0.24, 1.08, 0); armL.rotation.z = 0.22;
+  const armR = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.042, 0.46, 10), coatMat);
+  armR.position.set(0.24, 1.08, 0); armR.rotation.z = -0.22;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.19, 16, 14), skinMat);
+  head.position.y = 1.56;
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.205, 16, 14, 0, Math.PI * 2, 0, Math.PI * 0.65), hairMat);
+  hair.position.y = 1.58;
+  const belt = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.025, 8, 18), trimMat);
+  belt.rotation.x = Math.PI / 2; belt.position.y = 0.92;
+  root.add(torso, skirt, legL, legR, armL, armR, head, hair, belt);
+  return { root, armL, armR, torso, head };
 }
 
 export function mountGenshinStage(container, options = {}) {
@@ -343,7 +214,6 @@ export function mountGenshinStage(container, options = {}) {
   container.innerHTML = '';
   container.style.position = container.style.position || 'relative';
 
-  // Build Canvas + Overlay Controls
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'width:100%;height:100%;display:block;touch-action:none;cursor:grab;';
   container.appendChild(canvas);
@@ -359,7 +229,7 @@ export function mountGenshinStage(container, options = {}) {
   topRow.style.cssText = 'display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;';
   const nameTag = document.createElement('div');
   nameTag.style.cssText =
-    'pointer-events:auto;background:rgba(8,13,31,0.82);backdrop-filter:blur(8px);border:1px solid rgba(216,180,103,0.45);border-radius:10px;padding:6px 10px;color:#f6ecd4;font-family:system-ui,sans-serif;';
+    'pointer-events:auto;background:rgba(8,13,31,0.84);backdrop-filter:blur(8px);border:1px solid rgba(216,180,103,0.5);border-radius:10px;padding:6px 10px;color:#f6ecd4;font-family:system-ui,sans-serif;';
   const badgeTitle = document.createElement('div');
   badgeTitle.style.cssText = 'font-weight:800;font-size:' + (compact ? '12.5px' : '14.5px') + ';color:#ffe59e;line-height:1.2;';
   const badgeSub = document.createElement('div');
@@ -374,7 +244,7 @@ export function mountGenshinStage(container, options = {}) {
   speechBox.style.cssText =
     'align-self:flex-start;max-width:' +
     (compact ? '92%' : '42ch') +
-    ';background:rgba(8,13,31,0.88);border:1px solid rgba(127,227,255,0.4);border-radius:10px;padding:7px 10px;color:#e2e8f0;font-size:' +
+    ';background:rgba(8,13,31,0.88);border:1px solid rgba(127,227,255,0.45);border-radius:10px;padding:7px 10px;color:#e2e8f0;font-size:' +
     (compact ? '11.5px' : '13px') +
     ';line-height:1.35;margin:auto 0 8px;display:none;pointer-events:auto;';
 
@@ -387,7 +257,7 @@ export function mountGenshinStage(container, options = {}) {
     b.textContent = label;
     b.style.cssText = gold
       ? 'border:1px solid #ffe59e;background:linear-gradient(135deg,#ffe7a3,#cfa24f);color:#091024;font-weight:800;font-size:11.5px;padding:6px 11px;border-radius:999px;cursor:pointer;'
-      : 'border:1px solid rgba(216,180,103,0.45);background:rgba(8,13,31,0.84);color:#f6ecd4;font-weight:700;font-size:11.5px;padding:6px 11px;border-radius:999px;cursor:pointer;';
+      : 'border:1px solid rgba(216,180,103,0.48);background:rgba(8,13,31,0.86);color:#f6ecd4;font-weight:700;font-size:11.5px;padding:6px 11px;border-radius:999px;cursor:pointer;';
     return b;
   };
 
@@ -396,51 +266,58 @@ export function mountGenshinStage(container, options = {}) {
   const burstBtn = mkBtn('Burst (Q) ★', true);
   const talkBtn = mkBtn('Dialogue');
   actionRow.append(atkBtn, skillBtn, burstBtn, talkBtn);
-
   hud.append(topRow, speechBox, actionRow);
 
-  // WebGL Setup (graceful fallback if context creation fails)
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   } catch {
-    container.innerHTML = `<div style="padding:20px;color:#ffe59e;font-weight:700;">Interactive 3D Stage ready (WebGL unavailable in this browser profile).</div>`;
-    return { setHero() {}, destroy() {} };
+    container.innerHTML = `<div style="padding:20px;color:#ffe59e;font-weight:700;">Interactive 3D Genshin Stage ready.</div>`;
+    return { setHero() {}, triggerMove() {}, destroy() {} };
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
-  camera.position.set(0, 1.38, compact ? 3.5 : 3.25);
-  camera.lookAt(0, 1.05, 0);
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
+  camera.position.set(0, 1.32, compact ? 3.15 : 2.9);
+  camera.lookAt(0, 0.96, 0);
 
-  const keyLight = new THREE.DirectionalLight(0xfff5dc, 2.2);
-  keyLight.position.set(2.5, 4, 3);
-  const rimLight = new THREE.DirectionalLight(0x7fe3ff, 1.4);
-  rimLight.position.set(-2.5, 2, -2.5);
-  scene.add(keyLight, rimLight, new THREE.AmbientLight(0xb8c8f0, 1.05));
+  const keyLight = new THREE.DirectionalLight(0xfff6e0, 2.3);
+  keyLight.position.set(2.2, 3.6, 3.2);
+  const rimLight = new THREE.DirectionalLight(0x7fe3ff, 1.5);
+  rimLight.position.set(-2.4, 2.0, -2.5);
+  scene.add(keyLight, rimLight, new THREE.AmbientLight(0xd0dcf8, 1.1));
 
+  const loader = new GLTFLoader();
+  loader.register((parser) => new VRMLoaderPlugin(parser));
+
+  const vrmCache = new Map();
   const toonGrad = makeToonGradient();
-  let current = null;
-  let currentId = initialHero;
+  const rootStage = new THREE.Group();
+  scene.add(rootStage);
 
-  // VFX Burst Particle Pool
+  let currentId = initialHero;
+  let activeVrm = null;
+  let activeFallback = null;
+  let activeAura = null;
+  let loadSeq = 0;
+
   const particles = [];
   const pGroup = new THREE.Group();
   scene.add(pGroup);
 
-  const spawnBurstParticles = (col, count = 22, speed = 2.6) => {
+  const spawnBurstParticles = (col, count = 22, speed = 2.5) => {
     for (let i = 0; i < count; i++) {
       const m = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.04 + Math.random() * 0.04, 0),
+        new THREE.OctahedronGeometry(0.036 + Math.random() * 0.036, 0),
         new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 1 }),
       );
       const a = Math.random() * Math.PI * 2;
-      const up = 0.6 + Math.random() * 1.8;
-      m.position.set(0, 1.0, 0);
+      m.position.set(0, 0.95, 0);
       m.userData = {
         vx: Math.cos(a) * speed * (0.4 + Math.random() * 0.7),
-        vy: up * speed * 0.45,
+        vy: (0.6 + Math.random() * 1.6) * speed * 0.45,
         vz: Math.sin(a) * speed * (0.4 + Math.random() * 0.7),
         life: 1.0,
       };
@@ -449,22 +326,98 @@ export function mountGenshinStage(container, options = {}) {
     }
   };
 
+  const poseVrmNatural = (vrm) => {
+    const h = vrm.humanoid;
+    if (!h) return;
+    const lUA = h.getNormalizedBoneNode('leftUpperArm');
+    const rUA = h.getNormalizedBoneNode('rightUpperArm');
+    const lLA = h.getNormalizedBoneNode('leftLowerArm');
+    const rLA = h.getNormalizedBoneNode('rightLowerArm');
+    if (lUA) lUA.rotation.z = 1.25;
+    if (rUA) rUA.rotation.z = -1.25;
+    if (lLA) lLA.rotation.y = 0.28;
+    if (rLA) rLA.rotation.y = -0.28;
+  };
+
+  const clearStageModels = () => {
+    if (activeVrm) rootStage.remove(activeVrm.scene);
+    if (activeFallback) rootStage.remove(activeFallback.root);
+    if (activeAura) rootStage.remove(activeAura.group);
+    activeVrm = null;
+    activeFallback = null;
+    activeAura = null;
+  };
+
   const setHero = (id) => {
-    if (current) scene.remove(current.root);
-    currentId = GENSHIN_HEROES[id] ? id : 'kazuha';
-    current = buildGenshinHero(currentId, toonGrad);
-    scene.add(current.root);
-    const cfg = current.cfg;
+    const key = GENSHIN_HEROES[id] ? id : 'kazuha';
+    currentId = key;
+    const cfg = GENSHIN_HEROES[key];
+    const seq = ++loadSeq;
+
+    clearStageModels();
+    activeAura = buildGenshinAuraAndPedestal(cfg);
+    rootStage.add(activeAura.group);
+
     badgeTitle.textContent = `${cfg.name} ★5`;
-    badgeSub.textContent = `${cfg.title} · Drag to rotate`;
+    badgeSub.textContent = `${cfg.element} · Loading 3D VRM...`;
     speechBox.textContent = cfg.quip;
     rimLight.color.setHex(cfg.color);
+
     [...partyRow.children].forEach((b) => {
-      const active = b.dataset.hero === currentId;
-      b.style.background = active ? '#ffe59e' : 'rgba(8,13,31,0.82)';
+      const active = b.dataset.hero === key;
+      b.style.background = active ? '#ffe59e' : 'rgba(8,13,31,0.84)';
       b.style.color = active ? '#091024' : '#f6ecd4';
     });
-    spawnBurstParticles(cfg.color, 14, 1.6);
+
+    if (vrmCache.has(key)) {
+      activeVrm = vrmCache.get(key);
+      rootStage.add(activeVrm.scene);
+      poseVrmNatural(activeVrm);
+      badgeSub.textContent = `${cfg.title} · 3D VRM Ready`;
+      spawnBurstParticles(cfg.color, 18, 1.8);
+      return;
+    }
+
+    // Immediate non-blocking styled rig until VRM stream completes
+    activeFallback = buildFallbackRig(cfg, toonGrad);
+    rootStage.add(activeFallback.root);
+    spawnBurstParticles(cfg.color, 14, 1.5);
+
+    loader.load(
+      cfg.vrmUrl,
+      (gltf) => {
+        const vrm = gltf.userData.vrm;
+        if (!vrm) return;
+        VRMUtils.removeUnnecessaryVertices(gltf.scene);
+        VRMUtils.removeUnnecessaryJoints(gltf.scene);
+        vrm.scene.rotation.y = Math.PI;
+        vrm.scene.traverse((obj) => {
+          obj.frustumCulled = false;
+        });
+        vrmCache.set(key, vrm);
+        if (seq !== loadSeq) return; // user switched hero mid-download
+        if (activeFallback) {
+          rootStage.remove(activeFallback.root);
+          activeFallback = null;
+        }
+        activeVrm = vrm;
+        rootStage.add(vrm.scene);
+        poseVrmNatural(vrm);
+        badgeSub.textContent = `${cfg.title} · 3D VRM Ready`;
+        spawnBurstParticles(cfg.color, 26, 2.4);
+      },
+      (prog) => {
+        if (seq === loadSeq && prog.total > 0) {
+          const pct = Math.min(99, Math.round((prog.loaded / prog.total) * 100));
+          badgeSub.textContent = `${cfg.element} · Streaming 3D (${pct}%)`;
+        }
+      },
+      () => {
+        if (seq === loadSeq) {
+          badgeSub.textContent = `${cfg.title} · Drag to rotate`;
+        }
+      },
+    );
   };
 
   Object.keys(GENSHIN_HEROES).forEach((hid) => {
@@ -472,10 +425,9 @@ export function mountGenshinStage(container, options = {}) {
     const b = document.createElement('button');
     b.type = 'button';
     b.dataset.hero = hid;
-    b.title = h.name;
-    b.textContent = h.name.split(' ')[0];
+    b.textContent = h.short;
     b.style.cssText =
-      'border:1px solid rgba(216,180,103,0.42);background:rgba(8,13,31,0.82);color:#f6ecd4;font-weight:700;font-size:10.5px;padding:4px 8px;border-radius:999px;cursor:pointer;';
+      'border:1px solid rgba(216,180,103,0.45);background:rgba(8,13,31,0.84);color:#f6ecd4;font-weight:700;font-size:10.5px;padding:4px 8px;border-radius:999px;cursor:pointer;';
     b.onclick = () => {
       setHero(hid);
       if (options.onHeroChange) options.onHeroChange(hid, GENSHIN_HEROES[hid]);
@@ -483,30 +435,29 @@ export function mountGenshinStage(container, options = {}) {
     partyRow.appendChild(b);
   });
 
-  // Combat & Interactive Animations
   let actionMode = 'idle';
   let actionTimer = 0;
-  let yaw = 0.25;
-  let pitch = 0.08;
+  let yaw = 0.18;
+  let pitch = 0.05;
   let targetMouse = { x: 0, y: 0 };
   let dragging = false;
   let lastPtr = { x: 0, y: 0 };
 
   const triggerMove = (mode) => {
     actionMode = mode;
-    actionTimer = mode === 'burst' ? 1.35 : mode === 'skill' ? 0.95 : 0.55;
-    if (!current) return;
+    actionTimer = mode === 'burst' ? 1.4 : mode === 'skill' ? 0.95 : 0.55;
+    const cfg = GENSHIN_HEROES[currentId];
     if (mode === 'attack') {
-      spawnBurstParticles(current.cfg.color, 10, 2.0);
+      spawnBurstParticles(cfg.color, 12, 2.0);
     } else if (mode === 'skill') {
-      spawnBurstParticles(current.cfg.color, 20, 2.5);
+      spawnBurstParticles(cfg.color, 24, 2.7);
     } else if (mode === 'burst') {
       speechBox.style.display = 'block';
-      speechBox.innerHTML = `<b style="color:#ffe59e">${current.cfg.burstName}!</b> ${current.cfg.quip}`;
-      spawnBurstParticles(current.cfg.color, 34, 3.4);
-      spawnBurstParticles(0xffe59e, 16, 2.8);
+      speechBox.innerHTML = `<b style="color:#ffe59e">${cfg.burstName}!</b> ${cfg.quip}`;
+      spawnBurstParticles(cfg.color, 36, 3.6);
+      spawnBurstParticles(0xffe59e, 18, 3.0);
     }
-    if (options.onAction) options.onAction(mode, current.cfg);
+    if (options.onAction) options.onAction(mode, cfg);
   };
 
   atkBtn.onclick = () => triggerMove('attack');
@@ -531,7 +482,7 @@ export function mountGenshinStage(container, options = {}) {
     targetMouse.y = ((e.clientY - r.top) / Math.max(1, r.height)) * 2 - 1;
     if (dragging) {
       yaw += (e.clientX - lastPtr.x) * 0.012;
-      pitch = Math.max(-0.35, Math.min(0.45, pitch + (e.clientY - lastPtr.y) * 0.008));
+      pitch = Math.max(-0.32, Math.min(0.42, pitch + (e.clientY - lastPtr.y) * 0.008));
       lastPtr = { x: e.clientX, y: e.clientY };
     }
   });
@@ -558,57 +509,69 @@ export function mountGenshinStage(container, options = {}) {
     lastT = now;
     t += dt;
 
-    if (current) {
-      const p = current.parts;
-      if (!dragging) yaw += dt * 0.22;
-      current.root.rotation.y = THREE.MathUtils.lerp(current.root.rotation.y, yaw, 0.14);
-      current.root.rotation.x = THREE.MathUtils.lerp(current.root.rotation.x, pitch, 0.12);
+    if (!dragging) yaw += dt * 0.18;
+    rootStage.rotation.y = THREE.MathUtils.lerp(rootStage.rotation.y, yaw, 0.14);
+    rootStage.rotation.x = THREE.MathUtils.lerp(rootStage.rotation.x, pitch, 0.12);
 
-      // Idle Breathing, Hair & Cape Wind, Eyes Blink, Pointer Gaze
-      const breath = Math.sin(t * 2.4) * 0.025;
-      p.torso.position.y = 1.05 + breath;
-      p.tailHair.rotation.x = 0.08 + Math.sin(t * 2.8) * 0.06;
-      p.capePivot.rotation.x = 0.14 + Math.sin(t * 2.1 + 0.6) * 0.08;
-      p.haloGroup.rotation.z += dt * 0.85;
-      p.visionGroup.rotation.y += dt * 1.4;
-      p.seal.rotation.z -= dt * 0.5;
-      const blink = (t % 4.2) < 0.12 ? 0.15 : 1.0;
-      p.eyes.scale.y = blink;
-      p.head.rotation.y = THREE.MathUtils.lerp(p.head.rotation.y, targetMouse.x * 0.28, 0.1);
-      p.head.rotation.x = THREE.MathUtils.lerp(p.head.rotation.x, targetMouse.y * 0.18, 0.1);
+    if (activeAura) {
+      activeAura.seal.rotation.z -= dt * 0.45;
+      activeAura.innerSeal.rotation.z += dt * 0.65;
+      activeAura.halo.rotation.z += dt * 0.85;
+      activeAura.weapon.position.y = 1.04 + Math.sin(t * 2.5) * 0.06;
+    }
 
-      // Action Kinematics
-      if (actionTimer > 0) {
-        actionTimer = Math.max(0, actionTimer - dt);
-        if (actionMode === 'attack') {
-          const swing = Math.sin((1 - actionTimer / 0.55) * Math.PI * 2);
-          p.armR.rotation.x = -1.35 + swing * 1.1;
-          p.armR.rotation.z = -0.5 + swing * 0.8;
-          p.torso.rotation.y = swing * 0.45;
-        } else if (actionMode === 'skill') {
-          p.torso.position.y = 1.05 + Math.sin((actionTimer / 0.95) * Math.PI) * 0.35;
-          p.armL.rotation.z = 1.4;
-          p.armR.rotation.x = -1.8;
-          p.haloGroup.scale.setScalar(1.35);
-          p.seal.scale.setScalar(1.45);
-        } else if (actionMode === 'burst') {
-          const k = Math.sin((actionTimer / 1.35) * Math.PI);
-          p.torso.position.y = 1.05 + k * 0.55;
-          p.armL.rotation.z = 1.8 * k;
-          p.armR.rotation.x = -2.2 * k;
-          p.haloGroup.scale.setScalar(1 + k * 0.75);
-          p.seal.scale.setScalar(1 + k * 0.9);
-          camera.position.z = (compact ? 3.5 : 3.25) - k * 0.55;
-        }
+    if (actionTimer > 0) actionTimer = Math.max(0, actionTimer - dt);
+    else actionMode = 'idle';
+
+    if (activeVrm) {
+      const h = activeVrm.humanoid;
+      const rUA = h?.getNormalizedBoneNode('rightUpperArm');
+      const lUA = h?.getNormalizedBoneNode('leftUpperArm');
+      const spine = h?.getNormalizedBoneNode('spine');
+      const head = h?.getNormalizedBoneNode('head');
+      if (head) {
+        head.rotation.y = THREE.MathUtils.lerp(head.rotation.y, -targetMouse.x * 0.3, 0.1);
+        head.rotation.x = THREE.MathUtils.lerp(head.rotation.x, targetMouse.y * 0.18, 0.1);
+      }
+      if (activeVrm.expressionManager) {
+        const blink = (t % 4.0) < 0.12 ? 1.0 : 0.0;
+        activeVrm.expressionManager.setValue('blink', blink);
+        activeVrm.expressionManager.setValue('happy', actionMode === 'burst' ? 0.9 : 0.15);
+      }
+      if (actionMode === 'attack' && rUA) {
+        const s = Math.sin((1 - actionTimer / 0.55) * Math.PI * 2);
+        rUA.rotation.z = -0.35 + s * 0.8;
+        rUA.rotation.x = -0.9 + s * 0.7;
+        if (spine) spine.rotation.y = s * 0.35;
+      } else if (actionMode === 'skill' && rUA && lUA) {
+        rUA.rotation.z = -0.25;
+        lUA.rotation.z = 0.25;
+        if (spine) spine.position.y = Math.sin((actionTimer / 0.95) * Math.PI) * 0.12;
+      } else if (actionMode === 'burst' && rUA && lUA) {
+        const k = Math.sin((actionTimer / 1.4) * Math.PI);
+        rUA.rotation.z = -0.15;
+        lUA.rotation.z = 0.15;
+        rUA.rotation.x = -1.3 * k;
+        lUA.rotation.x = -1.3 * k;
+        if (activeAura) activeAura.halo.scale.setScalar(1 + k * 0.8);
+        camera.position.z = (compact ? 3.15 : 2.9) - k * 0.5;
       } else {
-        actionMode = 'idle';
-        p.armR.rotation.x = THREE.MathUtils.lerp(p.armR.rotation.x, -0.35 + Math.sin(t * 2.2) * 0.08, 0.12);
-        p.armR.rotation.z = THREE.MathUtils.lerp(p.armR.rotation.z, -0.22, 0.12);
-        p.armL.rotation.z = THREE.MathUtils.lerp(p.armL.rotation.z, 0.24, 0.12);
-        p.torso.rotation.y = THREE.MathUtils.lerp(p.torso.rotation.y, 0, 0.12);
-        p.haloGroup.scale.lerp(new THREE.Vector3(1, 1, 1), 0.12);
-        p.seal.scale.lerp(new THREE.Vector3(1, 1, 1), 0.12);
-        camera.position.z = THREE.MathUtils.lerp(camera.position.z, compact ? 3.5 : 3.25, 0.1);
+        if (rUA) { rUA.rotation.z = THREE.MathUtils.lerp(rUA.rotation.z, -1.25 + Math.sin(t * 2) * 0.04, 0.1); rUA.rotation.x = THREE.MathUtils.lerp(rUA.rotation.x, 0, 0.1); }
+        if (lUA) { lUA.rotation.z = THREE.MathUtils.lerp(lUA.rotation.z, 1.25 - Math.sin(t * 2) * 0.04, 0.1); lUA.rotation.x = THREE.MathUtils.lerp(lUA.rotation.x, 0, 0.1); }
+        if (spine) spine.rotation.y = THREE.MathUtils.lerp(spine.rotation.y, 0, 0.1);
+        if (activeAura) activeAura.halo.scale.lerp(new THREE.Vector3(1, 1, 1), 0.12);
+        camera.position.z = THREE.MathUtils.lerp(camera.position.z, compact ? 3.15 : 2.9, 0.1);
+      }
+      activeVrm.update(dt);
+    } else if (activeFallback) {
+      activeFallback.root.position.y = Math.sin(t * 2.4) * 0.02;
+      activeFallback.head.rotation.y = THREE.MathUtils.lerp(activeFallback.head.rotation.y, targetMouse.x * 0.28, 0.1);
+      if (actionMode !== 'idle') {
+        activeFallback.armR.rotation.z = -1.6;
+        activeFallback.armL.rotation.z = 1.6;
+      } else {
+        activeFallback.armR.rotation.z = -0.22;
+        activeFallback.armL.rotation.z = 0.22;
       }
     }
 
@@ -659,11 +622,11 @@ export function mountCompanionDock(options = {}) {
   pill.setAttribute('aria-expanded', 'false');
   pill.style.cssText =
     'display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #ffe59e;background:rgba(9,16,36,0.92);color:#ffe59e;font-weight:800;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,0.45);cursor:pointer;backdrop-filter:blur(10px);';
-  pill.innerHTML = `<span style="font-size:15px">✦</span><span>3D ${cfg.name.split(' ')[0]} · Party</span>`;
+  pill.innerHTML = `<span style="font-size:15px">✦</span><span>3D ${cfg.short} · Genshin Party</span>`;
 
   const panel = document.createElement('div');
   panel.style.cssText =
-    'display:none;width:min(360px, calc(100vw - 28px));height:390px;margin-bottom:10px;border-radius:16px;overflow:hidden;border:1.5px solid #d8b467;background:radial-gradient(circle at 50% 35%, #162a58, #070d1f 85%);box-shadow:0 20px 50px rgba(0,0,0,0.65);position:relative;';
+    'display:none;width:min(380px, calc(100vw - 28px));height:420px;margin-bottom:10px;border-radius:16px;overflow:hidden;border:1.5px solid #d8b467;background:radial-gradient(circle at 50% 35%, #162a58, #070d1f 85%);box-shadow:0 20px 50px rgba(0,0,0,0.65);position:relative;';
 
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';

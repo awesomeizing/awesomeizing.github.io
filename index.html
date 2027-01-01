@@ -538,6 +538,8 @@
         <a href="https://github.com/awesomeizing" target="_blank" rel="noopener">GitHub Battle</a>
       </nav>
       <div class="controls">
+        <span class="ctrl" id="primoCount" style="color:var(--gold-bright);border-color:var(--gold);background:rgba(216,180,103,0.12);" title="Click sky meteors to earn +160 Primogems">✧ 1600</span>
+        <span class="ctrl" style="color:var(--hydro);">AR 60 · WL 9</span>
         <button class="ctrl" id="sfxBtn" type="button" aria-pressed="false">SFX: Off</button>
         <button class="ctrl" id="motionBtn" type="button">Pause Sky</button>
       </div>
@@ -589,8 +591,8 @@
 
       <!-- 3D GENSHIN PARTY SANCTUARY -->
       <div class="sec-head" id="characters">
-        <h2>Interactive 3D Genshin Party</h2>
-        <p>Drag 360° to inspect each cel-shaded 3D character, switch party members, or trigger Attack, Skill (E), and Burst (Q).</p>
+        <h2>Interactive 3D Genshin Party (Rigged VRM)</h2>
+        <p>Real rigged 3D anime characters: drag 360° to orbit, keys 1–5 switch hero, E casts Skill, Q triggers Elemental Burst.</p>
       </div>
 
       <section class="panel interactive-zone" style="padding:0;overflow:hidden;border-color:var(--gold);background:radial-gradient(circle at 50% 42%, rgba(28,53,108,0.85), rgba(7,12,30,0.96) 75%);">
@@ -934,8 +936,16 @@
         if (meteors.length > 10) meteors.shift();
       };
 
+      let primos = 1600;
+      const primoEl = document.getElementById('primoCount');
+      const syncPrimos = (delta) => {
+        primos = Math.max(0, primos + delta);
+        if (primoEl) primoEl.textContent = `✧ ${primos}`;
+      };
+
       sky.addEventListener('click', (e) => {
         spawnWishMeteor(e.clientX, e.clientY);
+        syncPrimos(160);
         playWishChime();
       });
 
@@ -992,6 +1002,8 @@
       document.getElementById('wishBtn').onclick = () => {
         const pick = WISH_POOL[wishCursor % WISH_POOL.length];
         wishCursor++;
+        if (primos < 160) primos = 1600;
+        syncPrimos(-160);
         spawnWishMeteor(W * 0.72, H * 0.34);
         playWishChime();
         wishResult.innerHTML = `★★★★★ <b>Summoned:</b> ${pick.label}`;
@@ -1001,6 +1013,15 @@
         }
         pick.action();
       };
+
+      const HERO_ORDER = ['kazuha', 'raiden', 'zhongli', 'furina', 'traveler'];
+      addEventListener('keydown', (e) => {
+        if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+        if (!genshinStage) return;
+        if (e.key >= '1' && e.key <= '5') genshinStage.setHero(HERO_ORDER[Number(e.key) - 1]);
+        else if (e.key === 'e' || e.key === 'E') genshinStage.triggerMove('skill');
+        else if (e.key === 'q' || e.key === 'Q') genshinStage.triggerMove('burst');
+      });
 
       /* ---------- 3. Interactive Project Demos ---------- */
       const prep = (id) => {
