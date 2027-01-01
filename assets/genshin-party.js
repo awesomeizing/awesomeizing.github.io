@@ -11,7 +11,7 @@ export const GENSHIN_HEROES = {
     short: 'Kazuha',
     title: 'Anemo · Wandering Samurai',
     element: 'Anemo',
-    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/vroid/masc_vroid.vrm',
+    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/vroid/stable/AvatarSample_C.vrm',
     color: 0x6ee7d8,
     accent: 0xe64545,
     hair: 0xf4efe4,
@@ -31,7 +31,7 @@ export const GENSHIN_HEROES = {
     short: 'Raiden',
     title: 'Electro Archon · Plane of Euthymia',
     element: 'Electro',
-    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/vroid/fem_vroid.vrm',
+    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/vroid/stable/AvatarSample_B.vrm',
     color: 0xc084fc,
     accent: 0x8b5cf6,
     hair: 0x3b2466,
@@ -51,7 +51,7 @@ export const GENSHIN_HEROES = {
     short: 'Zhongli',
     title: 'Geo Archon · Vago Mundo',
     element: 'Geo',
-    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/Avatar_Orion.vrm',
+    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/vroid/stable/AvatarSample_A.vrm',
     color: 0xffc65c,
     accent: 0xd99b26,
     hair: 0x241914,
@@ -71,7 +71,7 @@ export const GENSHIN_HEROES = {
     short: 'Furina',
     title: 'Hydro · Solitary Star of Fontaine',
     element: 'Hydro',
-    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/Seed-san/vrm/Seed-san.vrm',
+    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/vroid/beta/Victoria_Rubin.vrm',
     color: 0x60d5ff,
     accent: 0x2563eb,
     hair: 0xe6effa,
@@ -87,11 +87,11 @@ export const GENSHIN_HEROES = {
     burstName: 'Let the People Rejoice',
   },
   traveler: {
-    name: 'Traveler',
+    name: 'Traveler (Lumine)',
     short: 'Traveler',
     title: 'Celestia · Descender of Worlds',
     element: 'Celestia',
-    vrmUrl: 'https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/vroid/stable/AvatarSample_B.vrm',
+    vrmUrl: 'https://cdn.jsdelivr.net/gh/vrm-c/UniVRM@master/Tests/Models/Alicia_vrm-0.51/AliciaSolid_vrm-0.51.vrm',
     color: 0xffe59e,
     accent: 0x7fe3ff,
     hair: 0xf2d179,
@@ -556,8 +556,8 @@ export function mountGenshinStage(container, options = {}) {
         if (activeAura) activeAura.halo.scale.setScalar(1 + k * 0.8);
         camera.position.z = (compact ? 3.15 : 2.9) - k * 0.5;
       } else {
-        if (rUA) { rUA.rotation.z = THREE.MathUtils.lerp(rUA.rotation.z, -1.25 + Math.sin(t * 2) * 0.04, 0.1); rUA.rotation.x = THREE.MathUtils.lerp(rUA.rotation.x, 0, 0.1); }
-        if (lUA) { lUA.rotation.z = THREE.MathUtils.lerp(lUA.rotation.z, 1.25 - Math.sin(t * 2) * 0.04, 0.1); lUA.rotation.x = THREE.MathUtils.lerp(lUA.rotation.x, 0, 0.1); }
+        if (rUA) { rUA.rotation.z = THREE.MathUtils.lerp(rUA.rotation.z, -1.18 + Math.sin(t * 2) * 0.04, 0.1); rUA.rotation.x = THREE.MathUtils.lerp(rUA.rotation.x, 0, 0.1); }
+        if (lUA) { lUA.rotation.z = THREE.MathUtils.lerp(lUA.rotation.z, 1.18 - Math.sin(t * 2) * 0.04, 0.1); lUA.rotation.x = THREE.MathUtils.lerp(lUA.rotation.x, 0, 0.1); }
         if (spine) spine.rotation.y = THREE.MathUtils.lerp(spine.rotation.y, 0, 0.1);
         if (activeAura) activeAura.halo.scale.lerp(new THREE.Vector3(1, 1, 1), 0.12);
         camera.position.z = THREE.MathUtils.lerp(camera.position.z, compact ? 3.15 : 2.9, 0.1);

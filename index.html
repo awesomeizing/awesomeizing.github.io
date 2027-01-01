@@ -978,7 +978,7 @@
       });
       selectWorld(0);
 
-      import('./assets/genshin-party.js').then((mod) => {
+      import('./assets/genshin-party.js?v=4').then((mod) => {
         const host = document.getElementById('genshin3DHost');
         if (host) {
           genshinStage = mod.mountGenshinStage(host, {
