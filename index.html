@@ -331,6 +331,7 @@
     }
 
     /* Section Headings */
+    [id] { scroll-margin-top: 88px; }
     .sec-head {
       display: flex;
       justify-content: space-between;
@@ -988,7 +989,10 @@
             },
           });
         }
-      }).catch(() => {});
+      }).catch((err) => {
+        const host = document.getElementById('genshin3DHost');
+        if (host) host.innerHTML = `<div style="padding:24px;color:#ffe59e;font-weight:700;">3D Party load error: ${err?.message || err}</div>`;
+      });
 
       const WISH_POOL = [
         { label: 'Raiden Shogun ★5 × KLAY', hero: 'raiden', action: () => document.getElementById('proj-klay').scrollIntoView({ behavior: 'smooth', block: 'center' }) },

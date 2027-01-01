@@ -1,9 +1,9 @@
 // Shared Interactive 3D Genshin Impact VRM Character Studio & Companion Dock
 // Loads real rigged CC0 VRoid .vrm anime models via @pixiv/three-vrm with stylized Genshin Elemental halos,
 // weapons, spring-bone physics, eye tracking, and instant WebGL fallback.
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
-import { VRMLoaderPlugin, VRMUtils } from 'https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3/lib/three-vrm.module.min.js';
+import * as THREE from 'https://esm.sh/three@0.160.0';
+import { GLTFLoader } from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import { VRMLoaderPlugin, VRMUtils } from 'https://esm.sh/@pixiv/three-vrm@3?deps=three@0.160.0';
 
 export const GENSHIN_HEROES = {
   kazuha: {
